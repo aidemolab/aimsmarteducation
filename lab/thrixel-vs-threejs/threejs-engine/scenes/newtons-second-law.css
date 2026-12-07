@@ -38,6 +38,23 @@
 }
 .aim-theme-premium .aim-label.nsl-label-force::before { display: none; }
 
+/* Part labels raised one or two rows from their point when the nearest spot is
+   taken (chosen in placePartLabels, newtons-second-law.js), with a thin leader
+   line from the point to the label's corner. Rows are 28px apart. */
+.aim-label.nsl-lift-1 span, .aim-label.nsl-lift-2 span { left: 0; }
+.aim-label.nsl-lift-1.aim-label-flip-x span, .aim-label.nsl-lift-2.aim-label-flip-x span { left: auto; right: 0; }
+.aim-label.nsl-lift-1 span { bottom: 34px; }
+.aim-label.nsl-lift-2 span { bottom: 62px; }
+.aim-label.nsl-lift-1.aim-label-flip-y span { bottom: auto; top: 34px; }
+.aim-label.nsl-lift-2.aim-label-flip-y span { bottom: auto; top: 62px; }
+.aim-label.nsl-lift-1::after, .aim-label.nsl-lift-2::after {
+  content: ""; position: absolute; left: -1px; bottom: 0; width: 2px;
+  background: rgba(242, 246, 252, 0.85);
+}
+.aim-label.nsl-lift-1::after { height: 34px; }
+.aim-label.nsl-lift-2::after { height: 62px; }
+.aim-label.nsl-lift-1.aim-label-flip-y::after, .aim-label.nsl-lift-2.aim-label-flip-y::after { bottom: auto; top: 0; }
+
 /* Phone and narrow layouts: readouts become one row above the working panel,
    captions move to the top under the notice. */
 @media (max-width: 600px) {

@@ -642,9 +642,121 @@ function resetRun() {
   api.controlsUi?.syncPlay();
 }
 
+// ---- Part labels: no overlaps, nothing off the edge ----------------------------------
+// Part labels (the kit in stage 1, the masses on the trolley in stage 3) show only
+// while the trolley waits at the start, so they never travel with it (see update()).
+// While they show, this runs after the shell has placed the labels each frame and
+// picks a spot for each one (right or left of its point, above or below, raised one
+// or two rows with a leader line) so it stays inside the 3D view and clear of the
+// other labels and the overlay panels. It fits in as many labels as it can, earlier
+// ones in PART_LABEL_ORDER first; a label with no clear spot from the current camera
+// angle is left out. The layout is worked out again only when a label's point, the
+// view size or the obstacles move. The shell leaves these classes alone for labels
+// without userData.labelAutoFlip.
+const PART_LABEL_ORDER = ['trolley', 'wheels', 'plunger', 'masses', 'track', 'ruler', 'endStop', 'spareMasses'];
+// Spots, nearest first: [flip-x, flip-y, rows raised]. Raised labels get a leader line (CSS).
+const LABEL_SPOTS = [0, 1, 2].flatMap((lift) => [[false, false, lift], [true, false, lift], [false, true, lift], [true, true, lift]]);
+const LABEL_MARGIN = 4;          // px kept clear of the view's edges and between labels
+const LABEL_SEARCH_LIMIT = 20000; // search steps per layout, so a layout never stalls a frame
+const labelSizes = new Map();
+let labelLayout = { key: '', spots: new Map() };
+
+// Best set of spots: most labels shown, then earlier labels and nearer spots preferred.
+function chooseLabelSpots(items, clash) {
+  const weight = (i, j) => 1000 - 10 * i - j;
+  const maxLeft = items.map((_, i) => items.slice(i).reduce((s, _, k) => s + weight(i + k, 0), 0));
+  let best = { score: -1, picks: [] };
+  const picks = [];
+  const placed = [];
+  let steps = 0;
+  (function search(i, score) {
+    if (++steps > LABEL_SEARCH_LIMIT) return;
+    if (i === items.length) { if (score > best.score) best = { score, picks: picks.slice() }; return; }
+    if (score + maxLeft[i] <= best.score) return;
+    items[i].options.forEach((opt, j) => {
+      if (placed.some((r) => clash(opt.rect, r))) return;
+      picks.push(opt.spot); placed.push(opt.rect);
+      search(i + 1, score + weight(i, j));
+      picks.pop(); placed.pop();
+    });
+    picks.push(null);
+    search(i + 1, score);
+    picks.pop();
+  })(0, 0);
+  return best.picks;
+}
+
+function placePartLabels(viewport) {
+  const layer = viewport.querySelector('.aim-labels:not(.aim-labels-fixed)');
+  if (!layer || layer.hidden) return;
+  const nodes = PART_LABEL_ORDER
+    .map((key) => layer.querySelector(`.aim-label[data-key="${key}"]`))
+    .filter((node) => node && !node.hidden);
+  if (!nodes.length) return;
+
+  const box = viewport.getBoundingClientRect();
+  const m = LABEL_MARGIN;
+  const inView = (r) => r.l >= m && r.t >= m && r.r <= box.width - m && r.b <= box.height - m;
+  const clash = (a, b) => a.l < b.r + m && b.l < a.r + m && a.t < b.b + m && b.t < a.b + m;
+  const local = (el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
+  };
+  // Obstacles: overlay panels and the notice, plus labels this step does not move (the force and dots labels).
+  const obstacles = [...viewport.querySelectorAll('.aim-overlay > *, .aim-notice, .aim-badges > li, .aim-labels .aim-label:not([hidden]) span')]
+    .filter((el) => !nodes.includes(el.parentElement) && el.offsetWidth > 0 && el.offsetHeight > 0)
+    .map(local);
+
+  const items = nodes.map((node) => {
+    const pill = node.firstElementChild;
+    const text = pill.textContent;
+    let size = labelSizes.get(node.dataset.key);
+    if (!size || size.text !== text) {
+      size = { text, w: pill.offsetWidth, h: pill.offsetHeight };
+      labelSizes.set(node.dataset.key, size);
+    }
+    const [, x, y] = /translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)/.exec(node.style.transform) || [];
+    return { node, size, px: Number(x), py: Number(y) };
+  }).filter((it) => Number.isFinite(it.px) && Number.isFinite(it.py));
+
+  const r1 = (v) => Math.round(v);
+  const key = [r1(box.width), r1(box.height),
+    ...items.map((it) => `${it.node.dataset.key}:${r1(it.px)},${r1(it.py)},${it.size.w}`),
+    ...obstacles.map((o) => `${r1(o.l)},${r1(o.t)},${r1(o.r)},${r1(o.b)}`)].join('|');
+
+  if (key !== labelLayout.key) {
+    for (const it of items) {
+      // Pill offsets from the point, as in the CSS: 10px across and 6px up or down (shell),
+      // or raised 28px a row with no sideways offset (nsl-lift-*, this topic's CSS).
+      const rectFor = ([fx, fy, lift]) => {
+        const dx = lift ? 0 : 10;
+        const dy = 6 + 28 * lift;
+        const l = fx ? it.px - dx - it.size.w : it.px + dx;
+        const t = fy ? it.py + dy : it.py - dy - it.size.h;
+        return { l, t, r: l + it.size.w, b: t + it.size.h };
+      };
+      it.options = LABEL_SPOTS.map((spot) => ({ spot, rect: rectFor(spot) }))
+        .filter((o) => inView(o.rect) && !obstacles.some((ob) => clash(o.rect, ob)));
+    }
+    const picks = chooseLabelSpots(items, clash);
+    labelLayout = { key, spots: new Map(items.map((it, i) => [it.node, picks[i] ?? null])) };
+  }
+
+  for (const it of items) {
+    const spot = labelLayout.spots.get(it.node);
+    if (!spot) { it.node.hidden = true; continue; }
+    it.node.classList.toggle('aim-label-flip-x', spot[0]);
+    it.node.classList.toggle('aim-label-flip-y', spot[1]);
+    it.node.classList.toggle('nsl-lift-1', spot[2] === 1);
+    it.node.classList.toggle('nsl-lift-2', spot[2] === 2);
+  }
+}
+
 function connectShell(root) {
   root.addEventListener('aim-ready', (e) => {
     api = e.detail;
+    const viewport = root.querySelector('.aim-viewport');
+    if (viewport) api.addHook('post', () => placePartLabels(viewport));
     resetRun(); // the shell starts its clock running; a run waits for Start
     // Reset: the shell sets t = 0; also stop, so the trolley waits at the start.
     root.querySelector('[data-control="restart"]')?.addEventListener('click', () => resetRun());
@@ -764,8 +876,10 @@ export default {
       masses.onTrolley.count = extra;
       shownMasses = extra;
     }
-    parts.labelAnchors.masses.visible = extra > 0 && stageIndex === 2;
-    for (const a of parts.kitAnchors) a.visible = stageIndex === 0;
+    // Part labels only while the trolley waits at the start (before Start, after Reset).
+    const atStart = !(run.x > 0);
+    parts.labelAnchors.masses.visible = extra > 0 && stageIndex === 2 && atStart;
+    for (const a of parts.kitAnchors) a.visible = stageIndex === 0 && atStart;
     parts.labelAnchors.masses.position.y = TOP_Y + Math.ceil(extra / 2) * MASS_T + 0.004;
 
     // Force arrow (illustrative length) and its label, in every stage.
