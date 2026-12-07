@@ -54,7 +54,19 @@ const BENCH = { l: 2.4, d: 1.2, t: 0.04, z: 0.12 };
 
 // ---- Colours ------------------------------------------------------------------
 const DOT_COLOUR = 0x7fe3ff;
-const FORCE_COLOUR = 0xffb45e;
+const FORCE_ARROW_COLOUR = 0xff8c1a;
+
+// ---- Force arrow (illustrative, not to scale) ---------------------------------
+// Length grows with the force but starts from a minimum, so it is easy to see
+// at 1 N: 0.079 m at 1 N, 0.155 m at 5 N, 0.25 m at 10 N.
+const ARROW_MIN_L = 0.06;
+const ARROW_PER_N = 0.019;
+const ARROW_SHAFT_R = 0.011;
+const ARROW_HEAD_R = 0.025;
+const ARROW_HEAD_L = 0.05;
+const ARROW_TAIL_X = -BODY_L / 2 - 0.02; // tail, just behind the rear face (tip ≤ +0.11 m < plunger)
+const ARROW_Y = 0.21;          // above the mass pegs (top at about 0.173 m)
+const arrowLength = (F) => ARROW_MIN_L + ARROW_PER_N * F;
 const HIGHLIGHT_COLOUR = 0xffb45e;
 
 let ctx = null;
@@ -510,19 +522,25 @@ function basicMat(THREE, colour, opacity = 1) {
 }
 
 function buildEffects(THREE) {
-  // Force arrow above the trolley, starting over its centre and pointing the
-  // way the force acts (+x). Its length shows F (illustrative scale).
+  // Force arrow on the trolley: a thick arrow above it, starting just behind its
+  // rear and pointing the way the force acts (+x). It sits above the mass pegs
+  // and the tallest stack of masses, and its tip never passes the plunger, so it
+  // stays clear of the end stops.
+  // Local origin = the tip; the arrow extends back along −x.
   const arrow = new THREE.Group();
   arrow.name = 'force-arrow';
-  const am = basicMat(THREE, FORCE_COLOUR, 0.95);
-  const shaft = new THREE.Mesh(cylX(THREE, 0.0045, 0, 1, 16), am); // unit length, scaled in x
-  const headGeo = track(new THREE.ConeGeometry(0.011, 0.026, 20));
+  const am = track(new THREE.MeshStandardMaterial({
+    color: FORCE_ARROW_COLOUR, emissive: FORCE_ARROW_COLOUR, emissiveIntensity: 0.35,
+    roughness: 0.45, metalness: 0,
+  }));
+  const shaft = new THREE.Mesh(cylX(THREE, ARROW_SHAFT_R, -1, 0, 20), am); // unit length, scaled in x
+  const headGeo = track(new THREE.ConeGeometry(ARROW_HEAD_R, ARROW_HEAD_L, 28));
   headGeo.rotateZ(-Math.PI / 2);
-  headGeo.translate(-0.013, 0, 0); // tip at the local origin
+  headGeo.translate(-ARROW_HEAD_L / 2, 0, 0); // tip at the local origin
   const head = new THREE.Mesh(headGeo, am);
   arrow.add(shaft, head);
-  arrow.position.set(-0.03, TOP_Y + 0.1, 0);
-  const tail = new THREE.Object3D();
+  arrow.position.set(ARROW_TAIL_X, ARROW_Y, 0);
+  const tail = new THREE.Object3D(); // label anchor, just ahead of the tip (the label sits past the arrow)
   tail.name = 'anchor-force';
   arrow.add(tail);
 
@@ -546,14 +564,13 @@ function buildEffects(THREE) {
   return {
     arrow, shaft, head, tail, dots, rings, dotLabel, dotAnchor,
     setForce(F) {
-      const len = 0.02 * F; // 0.2 m of arrow at 10 N (illustrative scale)
       arrow.visible = F > 0;
-      const headLen = Math.min(0.026, len);
-      head.scale.setScalar(headLen / 0.026 || 0.001);
-      head.position.x = len;
-      shaft.visible = len > headLen;
-      shaft.scale.x = Math.max(0.001, len - headLen);
-      tail.position.set(0, 0.008, 0);
+      if (!(F > 0)) return;
+      const len = arrowLength(F);
+      arrow.position.x = ARROW_TAIL_X + len; // tail fixed, tip moves forward
+      shaft.position.x = -ARROW_HEAD_L;
+      shaft.scale.x = Math.max(0.001, len - ARROW_HEAD_L);
+      tail.position.set(0.012, 0, 0);
     },
   };
 }
@@ -751,9 +768,8 @@ export default {
     for (const a of parts.kitAnchors) a.visible = stageIndex === 0;
     parts.labelAnchors.masses.position.y = TOP_Y + Math.ceil(extra / 2) * MASS_T + 0.004;
 
-    // Force arrow (illustrative length) and its label.
-    // Stage 1 is about the kit, so the force arrow waits for stage 2.
-    effects.setForce(showForce && stageIndex > 0 ? force : 0);
+    // Force arrow (illustrative length) and its label, in every stage.
+    effects.setForce(showForce ? force : 0);
     effects.tail.userData.label = `F = ${force.toFixed(1)} N`;
 
     // Dots: one every DOT_INTERVAL s at the trolley's rear position at that time.
