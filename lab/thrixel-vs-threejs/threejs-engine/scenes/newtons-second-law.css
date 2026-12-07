@@ -31,8 +31,12 @@
 /* Stage 1 captions: bottom right, clear of the working panel */
 .nsl-caption { left: auto; right: 12px; transform: none; }
 
-/* The force label matches the arrow */
-.aim-theme-premium .aim-label.nsl-label-force span { border-color: rgba(255, 180, 94, 0.9); color: #ffd9ae; font-weight: 700; }
+/* The force label matches the arrow: bold orange on a dark pill */
+.aim-theme-premium .aim-label.nsl-label-force span {
+  background: rgba(11, 21, 48, 0.92); border: 2px solid #ff8c1a; color: #ffa040;
+  font-weight: 800; font-size: 0.95rem; padding: 3px 9px; font-variant-numeric: tabular-nums;
+}
+.aim-theme-premium .aim-label.nsl-label-force::before { display: none; }
 
 /* Phone and narrow layouts: readouts become one row above the working panel,
    captions move to the top under the notice. */
