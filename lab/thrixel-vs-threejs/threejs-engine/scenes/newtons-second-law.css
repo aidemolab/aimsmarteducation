@@ -1,0 +1,51 @@
+/* Newton's second law: layout and colours for this topic's overlay only.
+   Builds on the shell's generic overlay panels (.aim-ov-*); loaded after
+   shell.css and the premium theme. */
+
+/* Readouts: time, speed, distance (top left, under the notice) */
+.nsl-readout { min-width: 210px; }
+.nsl-row { padding: 1px 0; }
+.nsl-row-time .aim-ov-value { color: #dfe7f5; }
+.nsl-row-speed .aim-ov-value { color: #b6ff5c; }
+.nsl-row-distance .aim-ov-value { color: #7fe3ff; }
+
+/* The a = F ÷ m working (bottom left) */
+.nsl-working {
+  position: absolute; left: 12px; bottom: 12px; max-width: min(460px, calc(100% - 24px));
+  padding: 8px 12px; color: var(--aim-text);
+}
+.nsl-working-title { color: var(--aim-text-muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
+.nsl-working-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px;
+  font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.nsl-sym { color: #dfe7f5; }
+.nsl-eq { color: var(--aim-text-muted); font-weight: 400; }
+.nsl-values { color: #ffd9ae; }
+.nsl-result { color: #ffb45e; }
+.nsl-working-note { color: #8fa0bd; font-size: 0.76rem; }
+.nsl-status { margin-top: 3px; font-size: 0.82rem; color: #dfe7f5; }
+.nsl-status[data-status="finished"] { color: #b6ff5c; }
+.nsl-status[data-status="noForce"] { color: #ffd9ae; }
+
+/* Stage 1 captions: bottom right, clear of the working panel */
+.nsl-caption { left: auto; right: 12px; transform: none; }
+
+/* The force label matches the arrow */
+.aim-theme-premium .aim-label.nsl-label-force span { border-color: rgba(255, 180, 94, 0.9); color: #ffd9ae; font-weight: 700; }
+
+/* Phone and narrow layouts: readouts become one row above the working panel,
+   captions move to the top under the notice. */
+@media (max-width: 600px) {
+  .aim-ov-readout.nsl-readout {
+    top: auto; bottom: 118px; left: 12px; right: 12px; min-width: 0;
+    display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; font-size: 0.72rem;
+  }
+  .nsl-readout .aim-ov-row { flex-direction: column; gap: 0; }
+  .nsl-working { left: 12px; right: 12px; max-width: none; padding: 6px 10px; }
+  .nsl-working-title { display: none; }
+  .nsl-working-line { font-size: 0.98rem; gap: 0 6px; }
+  .nsl-working-note { font-size: 0.7rem; }
+  .nsl-status { font-size: 0.74rem; }
+  .nsl-caption { top: 46px; bottom: auto; left: 12px; right: auto; font-size: 0.8rem; white-space: normal; }
+}
