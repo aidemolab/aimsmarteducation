@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RaNC6xJbpGuQqulCuZCMC2GhpK+zysqlUNSk+XjlKtc='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Newton's Second Law: Force, Mass and Acceleration</title>
+  <meta name="description" content="Interactive 3D simulation of Newton's second law. Push a cart along a track, change the force and the mass, and see the acceleration a = F ÷ m.">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../../../assets/vendor/three/0.170.0/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <main class="app">
+    <div id="viewport" class="viewport" aria-label="3D view of a cart on a track">
+      <div id="loading" class="loading" role="status">Loading the lab…</div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <p class="badge">Idealised: no friction or air resistance</p>
+      <div id="endnote" class="endnote" role="status" aria-live="polite"></div>
+      <div class="hud" aria-hidden="true"><span id="hudA">a = 4.00 m/s²</span><span id="hudV">v = 0.00 m/s</span><span id="hudT">t = 0.00 s</span></div>
+    </div>
+
+    <section class="panel" aria-labelledby="title">
+      <header>
+        <h1 id="title">Newton's second law</h1>
+        <p class="sub">A resultant force makes a mass accelerate: <strong>a = F ÷ m</strong></p>
+      </header>
+
+      <div class="control">
+        <label for="force">Force, <var>F</var></label>
+        <output id="forceOut" for="force">4.0 N</output>
+        <input id="force" type="range" min="0" max="10" step="0.5" value="4">
+      </div>
+
+      <div class="control">
+        <label for="mass">Mass of cart + load, <var>m</var></label>
+        <output id="massOut" for="mass">1.0 kg</output>
+        <input id="mass" type="range" min="0.5" max="5" step="0.5" value="1">
+        <p class="hint" id="massHint">Cart 0.5 kg + 1 slotted mass of 0.5 kg</p>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="result-label">Acceleration</span>
+        <span id="calc" class="calc">a = 4.0 ÷ 1.0</span>
+        <span id="accel" class="accel">4.00 m/s²</span>
+      </div>
+
+      <div class="buttons">
+        <button id="start" type="button" class="primary">Start</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+
+      <dl class="live">
+        <div><dt>Time</dt><dd id="tOut">0.00 s</dd></div>
+        <div><dt>Speed</dt><dd id="vOut">0.00 m/s</dd></div>
+        <div><dt>Distance</dt><dd id="xOut">0.00 m</dd></div>
+      </dl>
+
+      <label class="toggle"><input id="slow" type="checkbox"> Slow motion (¼ speed)</label>
+
+      <p class="note">Dots are dropped on the track every 0.1 s, like ticker tape. The gaps grow because the speed increases at a steady rate. The force arrow is not to scale.</p>
+      <footer class="credit">AIM Smart Learning — by AIM Smart Education</footer>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
