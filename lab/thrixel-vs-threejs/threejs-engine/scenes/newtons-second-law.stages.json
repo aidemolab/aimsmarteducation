@@ -1,0 +1,122 @@
+{
+  "topic": "Newton's Second Law",
+  "ui": {
+    "workingTitle": "Newton's second law",
+    "time": "Time t",
+    "speed": "Speed v = at",
+    "distance": "Distance x = ½at²",
+    "massNote": "m = trolley 0.5 kg + {extra} × 0.5 kg slotted mass{s}",
+    "status": {
+      "ready": "Press Start to release the trolley.",
+      "running": "Speeding up: the force is still acting.",
+      "paused": "Paused. Press Start to carry on.",
+      "finished": "Reached the end stop. Press Reset or Start to go again.",
+      "noForce": "No force, so no acceleration: the trolley stays still."
+    }
+  },
+  "stages": [
+    {
+      "id": "kit",
+      "title": "Meet the kit",
+      "body": [
+        "This is the kit for a classic school experiment: a dynamics trolley on an aluminium track, with brass slotted masses.",
+        "The trolley has a mass of 0.5 kg. Each slotted mass adds another 0.5 kg. The slot lets a mass slide onto the peg without lifting the others off.",
+        "The wheels run in grooves in the track, so the trolley moves in a straight line. A ruler printed on the track measures distance in centimetres. End stops at both ends stop the trolley, and the spring plunger at the front takes the bump."
+      ],
+      "notes": [
+        "In this model the track is level and there is no friction or air resistance, so the push is the only force along the track."
+      ],
+      "badges": [],
+      "lab": { "force": 5, "mass": 1.5 },
+      "highlights": [
+        { "part": "trolley", "caption": "Dynamics trolley: 0.5 kg" },
+        { "part": "wheels", "caption": "Wheels and axles" },
+        { "part": "plunger", "caption": "Spring plunger" },
+        { "part": "track", "caption": "Track, ruler and end stops" },
+        { "part": "masses", "caption": "Slotted masses: 0.5 kg each" }
+      ]
+    },
+    {
+      "id": "push",
+      "title": "Push it",
+      "body": [
+        "Now the mass stays at 1.0 kg: the trolley plus one slotted mass. Only the force changes.",
+        "Choose a force and press Start. The trolley speeds up from rest. A dot drops onto the track every 0.05 s. The gaps between the dots grow, because the trolley travels further in each 0.05 s than in the one before.",
+        "Try 2 N, then 4 N, then 8 N. Doubling the force doubles the acceleration: acceleration is directly proportional to the resultant force."
+      ],
+      "notes": [
+        "a = F ÷ m. With m = 1.0 kg, a force of 4 N gives a = 4 ÷ 1.0 = 4.0 m/s².",
+        "The force arrow is illustrative: its length shows the size of the force."
+      ],
+      "badges": ["Force arrow: illustrative", "A dot every 0.05 s"],
+      "lab": { "mass": 1.0 }
+    },
+    {
+      "id": "load",
+      "title": "Load it",
+      "body": [
+        "Now the force stays at 5 N. Only the mass changes: each step on the slider adds a 0.5 kg slotted mass to the trolley.",
+        "With more mass, the same force gives a smaller acceleration. The trolley takes longer to reach the end stop, and the dots are closer together.",
+        "Try 1.0 kg, then 2.0 kg, then 4.0 kg. Doubling the mass halves the acceleration: acceleration is inversely proportional to mass."
+      ],
+      "notes": [
+        "With F = 5 N: 1.0 kg gives 5.0 m/s², 2.0 kg gives 2.5 m/s² and 4.0 kg gives 1.25 m/s²."
+      ],
+      "badges": ["Force arrow: illustrative", "A dot every 0.05 s"],
+      "lab": { "force": 5 }
+    },
+    {
+      "id": "free",
+      "title": "Free play",
+      "body": [
+        "Choose any force from 0 to 10 N and any mass from 0.5 to 5 kg, then press Start. Reset puts the trolley back at the start.",
+        "The panel works out a = F ÷ m with your values. While the trolley moves, the readouts follow v = at and x = ½at².",
+        "Predict first: how long will the trolley take to reach the end stop, 0.8 m away? Work it out, then press Start to check."
+      ],
+      "notes": [
+        "Going further: x = ½at² (from rest) is not one of the AQA GCSE equations. It is the area under the velocity–time graph, and it agrees with v² − u² = 2as, which is on the equation sheet.",
+        "Animation speed slows the picture down. The readouts still show real seconds."
+      ],
+      "badges": ["Force arrow: illustrative", "A dot every 0.05 s"],
+      "lab": {}
+    }
+  ],
+  "controls": {
+    "playLabel": "Start",
+    "pauseLabel": "Pause",
+    "restartLabel": "Reset",
+    "speedLabel": "Animation speed",
+    "speedHint": "Changes how fast the animation plays, not the physics. The readouts still show real seconds.",
+    "tourLabel": "Guided tour",
+    "stopTourLabel": "Stop tour",
+    "resetCameraLabel": "Reset camera",
+    "labelsLabel": "Labels",
+    "hint": "Drag to orbit. Scroll or pinch to zoom.",
+    "layout": [
+      ["play", "restart", "speed"],
+      ["slider:force", "slider:mass"],
+      ["toggle:dots", "toggle:forceArrow", "labels"],
+      ["tour", "resetCamera"]
+    ],
+    "sliders": [
+      { "option": "force", "label": "Force F (N)", "min": 0, "max": 10, "step": 0.5, "value": 5, "digits": 1, "stages": [1, 3] },
+      { "option": "mass", "label": "Mass m (kg)", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "digits": 1, "stages": [2, 3] }
+    ],
+    "toggles": [
+      { "option": "dots", "label": "Dots", "value": true },
+      { "option": "forceArrow", "label": "Force arrow", "value": true }
+    ]
+  },
+  "labels": {
+    "trolley": "Dynamics trolley (0.5 kg)",
+    "plunger": "Spring plunger",
+    "wheels": "Wheel and axle",
+    "masses": "Slotted masses on the trolley",
+    "spareMasses": "Brass slotted masses (0.5 kg each)",
+    "track": "Aluminium track",
+    "ruler": "Ruler (cm)",
+    "endStop": "End stop",
+    "force": "F",
+    "dots": "A dot every 0.05 s"
+  }
+}
