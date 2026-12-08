@@ -20,3 +20,6 @@ CLAUDE.md
 
 # AQA specifications: copyright, never commit
 _specs/
+
+# AQA past papers used as a style reference: copyright, kept local only
+docs/exam-practice/heart/past-papers/
