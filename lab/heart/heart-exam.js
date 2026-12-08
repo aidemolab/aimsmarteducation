@@ -475,9 +475,6 @@ function buildPaper(root) {
   ]);
   const nav = el('ol', { class: 'xp-nav', 'aria-label': 'Exam questions' });
   const sheet = el('div', { class: 'xp-sheet' });
-  const counter = el('p', { class: 'xp-counter', 'aria-live': 'polite' });
-  const prev = el('button', { type: 'button', class: 'xp-btn xp-btn-ghost', text: '← Previous' });
-  const next = el('button', { type: 'button', class: 'xp-btn', text: 'Next →' });
 
   const navBtns = QUESTIONS.map((q, i) => {
     const m = q.parts.reduce((n, p) => n + p.marks, 0);
@@ -502,9 +499,8 @@ function buildPaper(root) {
     return card;
   });
   sheet.append(...cards);
-  root.replaceChildren(head, nav, sheet, el('div', { class: 'xp-pager' }, [prev, counter, next]));
-  prev.addEventListener('click', () => show(current - 1, true));
-  next.addEventListener('click', () => show(current + 1, true));
+  // Students move between questions with the Q1–Q6 buttons above the sheet (no Previous / Next).
+  root.replaceChildren(head, nav, sheet);
 
   function onMark(partN, m) {
     scores[partN] = m;
@@ -529,9 +525,6 @@ function buildPaper(root) {
     current = Math.max(0, Math.min(QUESTIONS.length - 1, i));
     cards.forEach((c, j) => { c.hidden = j !== current; });
     navBtns.forEach((b, j) => { if (j === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    counter.textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
-    prev.disabled = current === 0;
-    next.disabled = current === QUESTIONS.length - 1;
     if (focus) cards[current].querySelector('h3').focus();
   }
   refresh();
