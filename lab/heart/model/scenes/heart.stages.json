@@ -1,0 +1,211 @@
+{
+  "topic": "The heart",
+  "ui": {
+    "readoutTitle": "Live readout",
+    "stepLabel": "Step of the beat",
+    "steps": {
+      "atria": "Atria squeeze: blood is pushed into the ventricles",
+      "ventricles": "Ventricles squeeze: blood is pumped out of the heart",
+      "relax": "Heart relaxes: blood flows in and fills it"
+    },
+    "rateLabel": "Heart rate",
+    "rate": "{bpm} beats per minute. One beat takes 60 ÷ {bpm} = {t} s",
+    "irregular": "Irregular: the time between beats keeps changing",
+    "rightLabel": "Right side",
+    "rightPumping": "Pumping deoxygenated blood to the lungs",
+    "rightWaiting": "Filling with blood from the body",
+    "leftLabel": "Left side",
+    "leftPumping": "Pumping oxygenated blood to the rest of the body",
+    "leftWaiting": "Filling with blood from the lungs",
+    "sidesNote": "Viewed from the front: the heart's right side is on your left.",
+    "whatIf": {
+      "none": "Switch on a problem, then its fix, to see what changes.",
+      "leakyValve": "Leaky valve: the valve between the left atrium and the left ventricle does not close fully. When the ventricle squeezes, some blood flows backwards into the atrium (yellow dots), so less blood is pumped to the body. A faulty valve can be replaced with a biological or a mechanical valve.",
+      "blockedArtery": "Coronary heart disease: layers of fatty material have built up inside a coronary artery and narrowed it. Less blood flows through it, so the heart muscle it supplies gets less oxygen (shown darker).",
+      "stent": "Stent fitted: a stent keeps the coronary artery open, so blood flows to the heart muscle again. Statins are another treatment: they lower blood cholesterol, which slows down the build-up of fatty material.",
+      "pacemakerFault": "Pacemaker fault: the group of cells in the right atrium that sets the heart rate is not working properly, so the heartbeat is irregular.",
+      "artificialPacemaker": "Artificial pacemaker: a small electrical device that corrects an irregular heart rate. The heart beats at a steady rate again."
+    }
+  },
+  "stages": [
+    {
+      "id": "meet",
+      "title": "Meet the heart",
+      "body": [
+        "The heart is an organ that pumps blood around the body. It has four chambers: two atria at the top and two ventricles at the bottom.",
+        "You are looking at the heart from the front, as if it is inside someone facing you. So the heart's right side is on your left.",
+        "Blood comes into the heart in veins and leaves in arteries. The vena cava brings blood back from the body. The pulmonary artery takes blood to the lungs. The pulmonary vein brings blood back from the lungs. The aorta takes blood out to the rest of the body."
+      ],
+      "notes": [
+        "Blue shows deoxygenated blood (blood with little oxygen). Red shows oxygenated blood (blood rich in oxygen). Real blood is always red; blue is just a colour code.",
+        "Drag to turn the heart. The labels come back when it stops moving."
+      ],
+      "badges": ["Viewed from the front", "Illustrative model"],
+      "lab": {}
+    },
+    {
+      "id": "inside",
+      "title": "Inside the heart",
+      "body": [
+        "Here the heart is cut open from top to bottom, so you can see all four chambers. An atrium is a top chamber: it collects blood coming in. A ventricle is a bottom chamber: it pumps blood out.",
+        "Compare the walls of the two ventricles. The left ventricle has a much thicker wall than the right ventricle, because the left ventricle pumps blood all the way round the body. The right ventricle only pumps blood to the lungs.",
+        "The pale flaps are valves. Valves stop blood flowing backwards. Watch them open and close with each beat."
+      ],
+      "notes": [
+        "Each valve has a name, but you do not need the names for GCSE.",
+        "The cut is a simplified section. In a real heart the chambers are not all in one flat slice."
+      ],
+      "badges": ["Viewed from the front", "Cut open (simplified)"],
+      "lab": { "dissect": true }
+    },
+    {
+      "id": "flow",
+      "title": "Blood flow: a double circulation",
+      "body": [
+        "The right ventricle pumps deoxygenated blood to the lungs. In the lungs, oxygen goes into the blood and carbon dioxide comes out. This is gas exchange.",
+        "Oxygenated blood comes back to the left side of the heart. The left ventricle pumps it round the rest of the body. Blood goes through the heart twice on each trip round the body, so this is called a double circulatory system.",
+        "The route: body → vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium → left ventricle → aorta → body.",
+        "Change the heart rate with the slider. Heart rate is the number of beats in one minute (beats per minute, bpm). At 60 bpm, one beat takes 60 ÷ 60 = 1 second. At 75 bpm, one beat takes 60 ÷ 75 = 0.8 seconds."
+      ],
+      "notes": [
+        "The moving dots are illustrative: they show the route and the colour code, not the real speed of blood.",
+        "Real blood is always red; blue is just a colour code."
+      ],
+      "badges": ["Blood flow: illustrative", "Viewed from the front"],
+      "lab": { "dissect": true, "flow": true }
+    },
+    {
+      "id": "whatif",
+      "title": "What if…?",
+      "body": [
+        "The heart muscle needs its own supply of oxygen. The coronary arteries on the surface of the heart carry oxygenated blood to the heart muscle.",
+        "The natural resting heart rate is set by a group of cells in the right atrium. These cells act as a pacemaker (shown glowing at each beat).",
+        "Switch on a problem to see what happens. Then switch on its fix: a stent for a blocked coronary artery, or an artificial pacemaker for an irregular heartbeat. The readout below the controls explains each one."
+      ],
+      "notes": [
+        "Leaky valve shows the valve between the left atrium and the left ventricle, in the cut-open heart with blood flow on.",
+        "The artificial pacemaker's position and lead are illustrative."
+      ],
+      "badges": ["Illustrative model", "Viewed from the front"],
+      "lab": { "whatIf": true }
+    },
+    {
+      "id": "trace",
+      "title": "Trace the journey",
+      "body": [
+        "Move a blood cell from the vena cava to the aorta. Each time, choose the structure it goes to next: click it in the 3D heart, or use the buttons below the controls.",
+        "A wrong choice gives you a hint. There is no penalty, so have a go."
+      ],
+      "notes": [
+        "Point at a part of the heart to see its name."
+      ],
+      "badges": ["Viewed from the front"],
+      "lab": { "trace": true }
+    }
+  ],
+  "trace": {
+    "title": "Trace the journey",
+    "intro": "The blood cell starts in the vena cava. Choose where it goes next, one step at a time.",
+    "choicesLabel": "Choose the next stop",
+    "start": "The blood cell is in the {here}, coming back from the body. Where does it go next?",
+    "ask": "Where does it go next?",
+    "moving": "Moving to the {to}…",
+    "notYet": "Not the {choice}.",
+    "arrived": {
+      "rightAtrium": "It is in the right atrium.",
+      "rightVentricle": "It is in the right ventricle. A valve stops it flowing back.",
+      "pulmonaryArtery": "It is in the pulmonary artery, on its way to the lungs.",
+      "lungs": "In the lungs it takes in oxygen and gives out carbon dioxide. It is now oxygenated (red).",
+      "pulmonaryVein": "It is in the pulmonary vein, going back to the heart.",
+      "leftAtrium": "It is in the left atrium.",
+      "leftVentricle": "It is in the left ventricle, the chamber with the thickest wall."
+    },
+    "hints": {
+      "rightAtrium": "Blood from the vena cava goes into the top chamber on the heart's right side (on your left).",
+      "rightVentricle": "From an atrium, blood goes down through a valve into the chamber below it.",
+      "pulmonaryArtery": "The right ventricle pumps blood into the artery that goes to the lungs.",
+      "lungs": "The pulmonary artery carries blood to the lungs, where gas exchange happens.",
+      "pulmonaryVein": "Oxygenated blood leaves the lungs in a vein that goes back to the heart.",
+      "leftAtrium": "The pulmonary vein brings blood into the top chamber on the heart's left side (on your right).",
+      "leftVentricle": "From the left atrium, blood goes down through a valve into the chamber below it.",
+      "aorta": "The left ventricle pumps blood into the artery that goes to the rest of the body."
+    },
+    "wrong": {
+      "rightAtrium:leftAtrium": "Careful with left and right: viewed from the front, the heart's right side is on your left.",
+      "rightVentricle:leftVentricle": "Careful with left and right: the blood is still on the heart's right side, which is on your left.",
+      "pulmonaryArtery:aorta": "The aorta carries blood to the body. Blood from the right ventricle goes to the lungs first.",
+      "lungs:pulmonaryVein": "The pulmonary vein brings blood back from the lungs. The blood has to reach the lungs first.",
+      "pulmonaryVein:pulmonaryArtery": "Arteries carry blood away from the heart. Blood coming back from the lungs travels in a vein.",
+      "pulmonaryVein:venaCava": "The vena cava brings blood back from the body. Blood coming back from the lungs travels in the pulmonary vein.",
+      "leftAtrium:rightAtrium": "Careful with left and right: viewed from the front, the heart's left side is on your right.",
+      "leftVentricle:rightVentricle": "Careful with left and right: the blood is now on the heart's left side, which is on your right.",
+      "aorta:pulmonaryArtery": "The pulmonary artery goes to the lungs. Blood from the left ventricle goes to the rest of the body."
+    },
+    "progressTitle": "Route so far",
+    "done": "The blood cell has left the heart in the aorta, on its way to the rest of the body.",
+    "summaryTitle": "Journey complete",
+    "colourNote": "The cell changed from blue to red in the lungs, where the blood took in oxygen. Real blood is always red; blue is just a colour code.",
+    "hintsUsed": "Hints used: {n}",
+    "hintsUsedOne": "Hints used: 1",
+    "again": "Try again",
+    "names": {
+      "venaCava": "vena cava",
+      "rightAtrium": "right atrium",
+      "rightVentricle": "right ventricle",
+      "pulmonaryArtery": "pulmonary artery",
+      "lungs": "lungs",
+      "pulmonaryVein": "pulmonary vein",
+      "leftAtrium": "left atrium",
+      "leftVentricle": "left ventricle",
+      "aorta": "aorta"
+    }
+  },
+  "controls": {
+    "playLabel": "Play",
+    "pauseLabel": "Pause",
+    "restartLabel": "Restart",
+    "speedLabel": "Animation speed",
+    "speedHint": "Slows the picture down. The heart rate readout still shows real beats per minute.",
+    "resetCameraLabel": "Reset camera",
+    "labelsLabel": "Labels",
+    "labelsStartOn": true,
+    "hint": "Drag to turn the heart. Scroll or pinch to zoom.",
+    "layout": [
+      ["play", "restart", "speed"],
+      ["slider:heartRate"],
+      ["toggle:dissect", "toggle:flow", "labels"],
+      ["toggle:leakyValve", "toggle:blockedArtery", "toggle:stent"],
+      ["toggle:pacemakerFault", "toggle:artificialPacemaker"],
+      ["resetCamera"]
+    ],
+    "sliders": [
+      { "option": "heartRate", "label": "Heart rate (beats per minute)", "min": 40, "max": 180, "step": 5, "value": 70, "digits": 0, "stages": [0, 1, 2, 3, 4] }
+    ],
+    "toggles": [
+      { "option": "dissect", "label": "Cross-section", "value": false, "stages": [0, 1, 2, 3] },
+      { "option": "flow", "label": "Blood flow", "value": false, "stages": [0, 1, 2, 3] },
+      { "option": "leakyValve", "label": "Leaky valve", "value": false, "stages": [3] },
+      { "option": "blockedArtery", "label": "Blocked coronary artery", "value": false, "stages": [3] },
+      { "option": "stent", "label": "Fit a stent", "value": false, "stages": [3] },
+      { "option": "pacemakerFault", "label": "Pacemaker fault", "value": false, "stages": [3] },
+      { "option": "artificialPacemaker", "label": "Artificial pacemaker", "value": false, "stages": [3] }
+    ]
+  },
+  "labels": {
+    "rightAtrium": "right atrium",
+    "leftAtrium": "left atrium",
+    "rightVentricle": "right ventricle",
+    "leftVentricle": "left ventricle",
+    "aorta": "aorta",
+    "venaCava": "vena cava",
+    "pulmonaryArtery": "pulmonary artery",
+    "pulmonaryVein": "pulmonary vein",
+    "coronary": "coronary arteries",
+    "valve": "valve",
+    "lungs": "lungs",
+    "pacemakerCells": "pacemaker cells",
+    "artificialPacemaker": "artificial pacemaker",
+    "plaque": "fatty material",
+    "stent": "stent"
+  }
+}
