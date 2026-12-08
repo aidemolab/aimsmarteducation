@@ -1,0 +1,47 @@
+/* Heart page (lab/heart/). Loaded after site.css and site-nav.css. */
+
+.heart-head h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-top: 4px; }
+.heart-line { margin: 0; font-weight: 700; color: var(--brand); font-size: 0.95rem; }
+.heart-head .lede { margin-bottom: 6px; }
+.heart-spec { margin: 0; color: #4a4e63; font-size: 0.92rem; }
+.heart-page .section { padding-top: 28px; }
+.heart-page main > .section:last-child { padding-bottom: 36px; }
+
+.heart-step {
+  display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 8px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 0.8em; vertical-align: 0.1em;
+}
+.heart-goal { margin-top: 0; }
+
+/* Video */
+.heart-video { margin: 0; max-width: 960px; }
+.heart-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b1222;
+}
+.heart-video figcaption { margin-top: 6px; font-size: 0.92rem; color: #4a4e63; }
+.heart-transcript { max-width: 960px; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 16px; }
+.heart-transcript summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+.heart-transcript h3 { font-size: 1rem; margin: 14px 0 4px; }
+.heart-transcript .ts { font-weight: 400; color: #5a5f75; font-size: 0.85rem; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.heart-transcript p { margin: 0 0 8px; line-height: 1.55; }
+
+/* 3D model: same panel as the comparison page (3D view first, then controls and readouts) */
+.heart-sim { margin: 0; }
+.heart-sim-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.heart-sim-title { margin: 0; font-size: 1.15rem; }
+.heart-open { font-weight: 600; }
+.heart-frame {
+  display: block; width: 100%; height: 780px; border: 1px solid var(--line); border-radius: 16px; background: #0b1222;
+}
+.heart-alt { margin-top: 10px; font-size: 0.92rem; color: #4a4e63; max-width: 960px; }
+
+.heart-credit { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .heart-frame { height: 700px; }
+}
+@media (max-width: 600px) {
+  .heart-frame { height: 680px; }
+  .heart-head { padding: 16px 0; }
+  .heart-head .lede { font-size: 1rem; line-height: 1.45; }
+}

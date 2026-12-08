@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ostXcGp7zr1GzmkaHGmLVB1w5vUsBgy5mEs6OK7BwVQ='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>The heart: interactive 3D model | AIM Smart Education</title>
+  <meta name="description" content="An interactive 3D heart for GCSE Biology: cut it open, watch blood flow through the double circulation, try what-if problems and trace a blood cell's journey.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../assets/explainer-shell/shell.css">
+  <link rel="stylesheet" href="../../../assets/css/premium-theme.css">
+  <link rel="stylesheet" href="../../../assets/css/explainer-page.css">
+  <link rel="stylesheet" href="../../../assets/css/site-nav.css">
+  <link rel="stylesheet" href="./scenes/heart.css">
+  <script src="./heart-back.js" defer></script>
+  <script src="../../../assets/js/site-nav.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../../assets/vendor/three/0.170.0/three.module.min.js",
+      "three/addons/": "../../../assets/vendor/three/0.170.0/addons/"
+    }
+  }
+  </script>
+  <script type="module" src="../../../assets/explainer-shell/main.js"></script>
+</head>
+<body class="aim-theme-premium aim-page-motor">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../../../" aria-label="AIM Smart Education home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="wordmark">AIM Smart Education</span>
+      </a>
+      <button class="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel"><span class="a11y-icon" aria-hidden="true">Aa</span><span class="a11y-label">Accessibility</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+      <div class="site-menu" id="site-menu">
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li class="has-subnav">
+              <button class="subnav-toggle" type="button" aria-expanded="false" aria-controls="subjects-menu">Subjects <span class="subnav-caret" aria-hidden="true">▾</span></button>
+              <ul class="subnav" id="subjects-menu">
+                <li><a href="../../../maths/"><span><span class="subject-dot dot-maths" aria-hidden="true"></span>Maths</span></a></li>
+                <li><span class="subnav-soon" aria-disabled="true"><span><span class="subject-dot dot-soon" aria-hidden="true"></span>Physics</span><span class="soon-tag">Coming soon</span></span></li>
+                <li><span class="subnav-soon" aria-disabled="true"><span><span class="subject-dot dot-soon" aria-hidden="true"></span>Chemistry</span><span class="soon-tag">Coming soon</span></span></li>
+                <li><span class="subnav-soon" aria-disabled="true"><span><span class="subject-dot dot-soon" aria-hidden="true"></span>Biology</span><span class="soon-tag">Coming soon</span></span></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="../../../#loop">Learner journey</a></li>
+            <li><a class="nav-link" href="../../../#research">Research</a></li>
+          </ul>
+        </nav>
+        <a class="header-cta" href="../../../#partners">Schools &amp; partners</a>
+      </div>
+    </div>
+    <div class="a11y-panel" id="a11y-panel" role="region" aria-labelledby="a11y-title" hidden>
+      <div class="a11y-inner">
+        <div class="a11y-head">
+          <h2 class="a11y-title" id="a11y-title">Accessibility</h2>
+          <button class="a11y-close" type="button" data-a11y-close>Close</button>
+        </div>
+        <div class="a11y-grid">
+          <div class="a11y-group" role="group" aria-labelledby="a11y-size-label">
+            <p class="a11y-group-label" id="a11y-size-label">Text size</p>
+            <div class="a11y-options">
+              <button class="a11y-option" type="button" aria-pressed="true" data-a11y-size="0">Standard</button>
+              <button class="a11y-option" type="button" aria-pressed="false" data-a11y-size="1">Large</button>
+              <button class="a11y-option" type="button" aria-pressed="false" data-a11y-size="2">Larger</button>
+            </div>
+          </div>
+          <div class="a11y-group" role="group" aria-labelledby="a11y-display-label">
+            <p class="a11y-group-label" id="a11y-display-label">Display</p>
+            <div class="a11y-options">
+              <button class="a11y-option a11y-switch" type="button" aria-pressed="false" data-a11y="contrast">High contrast</button>
+              <button class="a11y-option a11y-switch" type="button" aria-pressed="false" data-a11y="dyslexia">Dyslexia-friendly text</button>
+              <button class="a11y-option a11y-switch" type="button" aria-pressed="false" data-a11y="reduceMotion">Reduce motion</button>
+              <button class="a11y-option a11y-switch" type="button" aria-pressed="true" data-a11y="captions">Captions on videos</button>
+            </div>
+          </div>
+          <div class="a11y-group" role="group" aria-labelledby="a11y-read-label">
+            <p class="a11y-group-label" id="a11y-read-label">Read aloud</p>
+            <div class="a11y-options">
+              <button class="a11y-option" type="button" data-a11y-read>Read aloud</button>
+              <button class="a11y-option" type="button" data-a11y-stop>Stop</button>
+            </div>
+            <p class="a11y-hint" role="status" data-a11y-read-status>Select some text first to hear just that part.</p>
+          </div>
+        </div>
+        <p class="a11y-hint">Your settings stay in this browser. Nothing is sent anywhere. <button class="a11y-reset" type="button" data-a11y-reset>Reset all</button></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="aim-app" id="aim-app"
+       data-scene="./scenes/heart.js"
+       data-stages="./scenes/heart.stages.json">
+
+    <div class="aim-header">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> Back to the heart page</a>
+      <h1 class="aim-title">The heart: interactive 3D model</h1>
+      <ul class="aim-page-badges" aria-label="Subject and level">
+        <li class="aim-subject-badge aim-subject-biology">Biology</li>
+        <li class="aim-level-badge">GCSE Foundation</li>
+      </ul>
+      <p class="aim-page-spec">GCSE Biology · AQA 8461 · 4.2.2 The heart and blood vessels · Foundation. Aligned to AQA GCSE Biology 8461, section 4.2.2.</p>
+    </div>
+
+    <main class="aim-main" id="main">
+      <section class="aim-viewport" aria-label="Interactive 3D model of the heart, viewed from the front">
+        <div class="aim-poster" aria-hidden="true">
+          <span class="aim-poster-title">The heart</span>
+        </div>
+        <div class="aim-loading" role="status" aria-live="polite">Loading 3D model…</div>
+        <div class="aim-error" role="alert" hidden>
+          <h2>The 3D model could not be shown</h2>
+          <p class="aim-error-detail"></p>
+          <p>The explanation on this page still covers everything the model shows.</p>
+        </div>
+        <div class="aim-overlay"></div>
+        <p class="aim-notice">Front view: the heart's right side is on your left.</p>
+        <ul class="aim-badges" aria-label="About this view"></ul>
+      </section>
+
+      <aside class="aim-panel">
+        <section class="aim-controls" aria-label="Controls"></section>
+        <div class="aim-scene-panel heart-scene-panel">
+          <section class="heart-readout" data-heart-readout aria-label="Live readout"></section>
+          <section class="heart-trace" data-heart-trace aria-label="Trace the journey" hidden></section>
+        </div>
+        <section class="aim-intro" aria-labelledby="aim-intro-heading">
+          <h2 id="aim-intro-heading">About this model</h2>
+          <p>A beating heart that you can turn, zoom and cut open. Follow the blood through the double circulation, try what happens when something goes wrong, then trace a blood cell's journey yourself.</p>
+          <p>Text description: the model shows the heart from the front. The right atrium and right ventricle are on your left; the left atrium and left ventricle, with its thicker wall, are on your right. Blue vessels (the vena cava and the pulmonary artery) carry deoxygenated blood; red vessels (the pulmonary vein and the aorta) carry oxygenated blood. Every stage is also written out below.</p>
+        </section>
+        <nav class="aim-stage-nav" aria-label="Stages"></nav>
+        <section class="aim-stage" aria-live="polite"></section>
+      </aside>
+    </main>
+
+    <section class="aim-all-stages" aria-label="Stage-by-stage explanation"></section>
+
+    <noscript>
+      <p class="aim-noscript">The interactive 3D model needs JavaScript. The written explanation is still available on this page.</p>
+    </noscript>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-legal">
+        <p>Teacher-led, AI-assisted. Content written and checked by Dr Alaa Mostafa.</p>
+        <p>Resources are aligned to exam board specifications but are not endorsed by AQA, Pearson Edexcel, OCR or Cambridge International.</p>
+        <p>No adverts. No tracking. © 2026 AIM Smart Education.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

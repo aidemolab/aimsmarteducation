@@ -1,0 +1,85 @@
+/* Heart explainer: topic styles only. Loaded after shell.css and the premium theme. */
+
+/* ---- Labels: text placed in clear spots outside the model (heart.labels.js) ---- */
+.aim-label.heart-callout span { left: auto; right: auto; top: auto; bottom: auto; }
+.aim-labels.heart-labels-moving { visibility: hidden; }
+.heart-leaders {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+}
+.heart-leaders.is-hidden { visibility: hidden; }
+.heart-leaders line { stroke: rgba(242, 246, 252, 0.8); stroke-width: 1.5; }
+html.a11y-contrast .heart-leaders line { stroke: #fff; stroke-width: 2; }
+
+/* ---- Readout and trace panel (below the controls) ---- */
+.heart-scene-panel { margin-top: 12px; display: grid; gap: 12px; }
+.heart-readout, .heart-trace {
+  padding: 12px 14px; border-radius: 12px; background: #0c1830; border: 1px solid #2d4670; color: var(--aim-text);
+}
+.heart-readout-title, .heart-trace-title { margin: 0 0 6px; font-size: 0.95rem; color: var(--aim-accent); }
+.heart-readout-grid { display: grid; gap: 6px; margin: 0; }
+.heart-readout-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; align-items: baseline; }
+.heart-readout-row dt { color: var(--aim-text-muted); font-size: 0.82rem; font-weight: 600; }
+.heart-readout-row dd { margin: 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.heart-readout-right dd::before, .heart-readout-left dd::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0;
+}
+.heart-readout-right dd::before { background: #5b95ff; }
+.heart-readout-left dd::before { background: #ff5a5f; }
+.heart-readout-row.is-pumping dd { font-weight: 700; }
+.heart-readout-whatif {
+  margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #13223f; border-left: 3px solid #ffd166;
+  font-size: 0.9rem; line-height: 1.45;
+}
+.heart-readout-whatif[hidden] { display: none; }
+.heart-readout-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--aim-text-muted); }
+
+.heart-trace[hidden] { display: none; }
+/* Readable text on the dark panel (the page's panel text colour is for a light background). */
+.heart-trace p, .heart-trace li, .heart-readout dd, .heart-readout-whatif { color: #e8eef8; }
+.heart-trace p { margin: 0 0 8px; }
+.heart-trace-status { font-weight: 700; }
+.heart-trace-feedback { padding: 8px 10px; border-radius: 8px; background: #2a1f08; border-left: 3px solid #ffd166; }
+.heart-trace-feedback[hidden], .heart-trace-choices[hidden], .heart-trace-summary[hidden], .heart-trace-again[hidden] { display: none; }
+.heart-trace-choice-label { font-size: 0.85rem; color: var(--aim-text-muted); }
+.heart-trace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 6px; margin-bottom: 10px; }
+.heart-trace-choice { width: 100%; justify-content: center; text-align: center; }
+.heart-trace-choice.is-wrong { border-color: #ffd166; box-shadow: inset 0 0 0 1px #ffd166; }
+.heart-trace-progress-title { font-size: 0.85rem; color: var(--aim-text-muted); }
+.heart-trace-progress { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 8px; padding: 0; list-style: none; font-size: 0.85rem; }
+.heart-trace-progress li { color: #c9d6ea; }
+.heart-trace-progress li + li::before { content: "→"; margin: 0 6px; color: var(--aim-text-muted); }
+.heart-trace-progress li.is-here { color: #fff; font-weight: 700; }
+.heart-trace-summary h3 { margin: 0 0 4px; font-size: 1rem; color: #b6ff5c; }
+.heart-trace-route { font-weight: 600; }
+.heart-trace-again { margin-top: 4px; }
+
+/* Name of the part under the pointer in the trace activity */
+.heart-trace-hover {
+  position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap;
+  padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+  background: rgba(20, 22, 31, 0.92); border: 1px solid #ffd166; color: #fff;
+}
+.heart-trace-hover[hidden] { display: none; }
+
+/* Back link when the model is opened full screen from the heart page */
+.heart-back-bar { background: #0b1222; padding: 8px 16px; }
+.heart-back-bar a { color: #dfe7f5; font-weight: 600; }
+
+/* Biology subject badge (the site has no Biology section yet) */
+.aim-theme-premium .aim-subject-biology { background: #1e7a4c; color: #fff; }
+
+/* Phones: the stage badges sit at the bottom of the view, clear of the two-line notice
+   (labels treat them as obstacles wherever they are). */
+@media (max-width: 600px) {
+  .aim-badges { top: auto; bottom: 10px; }
+}
+
+/* Trace status inside the 3D view (bottom), mirrored from the panel */
+.heart-trace-caption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; max-width: 640px;
+  padding: 8px 12px; border-radius: 10px; background: rgba(12, 24, 48, 0.92); border: 1px solid #2d4670;
+  color: #f2f6fc; font-size: 0.9rem; line-height: 1.4; text-align: center; pointer-events: none;
+}
+.heart-trace-caption.is-hint { border-color: #ffd166; }
+.heart-trace-caption[hidden] { display: none; }
+@media (max-width: 600px) { .heart-trace-caption { bottom: 52px; font-size: 0.82rem; } }
