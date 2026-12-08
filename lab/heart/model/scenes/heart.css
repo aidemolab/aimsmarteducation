@@ -83,3 +83,6 @@ html.a11y-contrast .heart-leaders line { stroke: #fff; stroke-width: 2; }
 .heart-trace-caption.is-hint { border-color: #ffd166; }
 .heart-trace-caption[hidden] { display: none; }
 @media (max-width: 600px) { .heart-trace-caption { bottom: 52px; font-size: 0.82rem; } }
+
+/* Embedded in the heart lesson page: that page has its own footer, so the model's footer is hidden. */
+.heart-framed .site-footer { display: none; }
