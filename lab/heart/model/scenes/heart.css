@@ -106,5 +106,12 @@ html.heart-framed .aim-main { grid-template-columns: minmax(0, 1fr); }
 html.heart-framed .aim-viewport { height: 600px; }
 @media (max-width: 900px) { html.heart-framed .aim-viewport { height: 500px; } }
 @media (max-width: 600px) { html.heart-framed .aim-viewport { height: 460px; } }
+/* Embedded in the lesson page: no live readout. Its text changes with every beat and distracts learners.
+   Only the "What if?" explanation stays, in that stage only. */
+html.heart-framed .heart-readout-title, html.heart-framed .heart-readout-grid, html.heart-framed .heart-readout-note { display: none; }
+/* The "What if?" stage is stage button data-stage="3" (heart.stages.json order). */
+html.heart-framed body:not(:has(.aim-stage-btn[data-stage="3"][aria-current="step"])) .heart-readout { display: none; }
+html.heart-framed .heart-readout-whatif { margin-top: 0; }
+html.heart-framed body:not(:has(.aim-stage-btn[data-stage="3"][aria-current="step"])) .heart-scene-panel:not(:has(.heart-trace:not([hidden]))) { display: none; }
 /* Set by the lesson page once it has sized the frame to fit: no scrollbar inside the frame. */
 html.heart-fit, html.heart-fit body { overflow: hidden; }
