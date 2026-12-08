@@ -26,7 +26,8 @@
 .heart-transcript p { margin: 0 0 8px; line-height: 1.55; }
 
 /* 3D model: same panel as the comparison page (3D view first, then controls and readouts) */
-.heart-sim { margin: 0; }
+/* Same width as the video player (960 px) and lined up under it, like the practice sections below. */
+.heart-sim { margin: 0; max-width: 960px; }
 .heart-sim-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
 .heart-sim-title { margin: 0; font-size: 1.15rem; }
 .heart-open { font-weight: 600; }
