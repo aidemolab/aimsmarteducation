@@ -19,7 +19,7 @@
 .xp-cover-instr ul { margin: 4px 0 0; padding-left: 20px; font-size: 0.95rem; }
 .xp-score { margin-top: 12px !important; padding: 8px 12px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-strong); font: 700 0.98rem var(--font-body); }
 
-/* Navigation and pager (site style) */
+/* Question navigation (site style) */
 .xp-nav { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .xp-nav-btn { min-width: 52px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 700 0.95rem var(--font-heading); cursor: pointer; }
 .xp-nav-btn:hover { border-color: var(--brand); }
@@ -27,9 +27,6 @@
 .xp-nav-btn.is-done { border-color: var(--biology); }
 .xp-nav-btn.is-done::after { content: " ✓"; color: var(--biology); }
 .xp-nav-btn[aria-current="step"].is-done::after { color: #fff; }
-.xp-pager { max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
-.xp-pager .xp-btn { white-space: nowrap; flex: none; }
-.xp-counter { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; color: var(--ink-muted); font-weight: 600; }
 
 .xp-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius-control);
@@ -200,5 +197,4 @@
   .xp-cover { padding: 12px; }
   .xp-ask { flex-direction: column; gap: 0; }
   .xp-marks { align-self: flex-end; }
-  .xp-pager .xp-btn { padding: 8px 10px; font-size: 0.92rem; }
 }
