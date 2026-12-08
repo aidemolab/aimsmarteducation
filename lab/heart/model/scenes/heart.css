@@ -106,12 +106,35 @@ html.heart-framed .aim-main { grid-template-columns: minmax(0, 1fr); }
 html.heart-framed .aim-viewport { height: 600px; }
 @media (max-width: 900px) { html.heart-framed .aim-viewport { height: 500px; } }
 @media (max-width: 600px) { html.heart-framed .aim-viewport { height: 460px; } }
-/* Embedded in the lesson page: no live readout. Its text changes with every beat and distracts learners.
-   Only the "What if?" explanation stays, in that stage only. */
-html.heart-framed .heart-readout-title, html.heart-framed .heart-readout-grid, html.heart-framed .heart-readout-note { display: none; }
-/* The "What if?" stage is stage button data-stage="3" (heart.stages.json order). */
-html.heart-framed body:not(:has(.aim-stage-btn[data-stage="3"][aria-current="step"])) .heart-readout { display: none; }
-html.heart-framed .heart-readout-whatif { margin-top: 0; }
-html.heart-framed body:not(:has(.aim-stage-btn[data-stage="3"][aria-current="step"])) .heart-scene-panel:not(:has(.heart-trace:not([hidden]))) { display: none; }
+/* Embedded in the lesson page, a learner sees the heart while stepping through the stages:
+   stage buttons and Previous / Next right under the 3D view, then the current stage's text, then the
+   "Trace the journey" panel (stage 5), then the controls. "About this model" is hidden from view; only its text
+   description stays, for screen readers. */
+html.heart-framed .aim-panel > .aim-stage-nav { order: 1; }
+html.heart-framed .aim-panel > .aim-stage { order: 2; }
+html.heart-framed .aim-panel > .heart-scene-panel { order: 3; margin-top: 0; }
+html.heart-framed .aim-panel > .aim-controls { order: 4; }
+html.heart-framed .aim-panel > .aim-intro { order: 5; }
+html.heart-framed .aim-intro {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+html.heart-framed .aim-intro h2, html.heart-framed .aim-intro p:first-of-type { display: none; }
+/* No live readout (its text changes with every beat). The "What if?" hint and explanations are moved into
+   stage 4's text by heart.readout.js and shown in the same light style as the stage notes. */
+html.heart-framed .heart-readout { display: none; }
+html.heart-framed .heart-scene-panel:not(:has(.heart-trace:not([hidden]))) { display: none; }
+html.heart-framed .aim-stage .heart-readout-whatif {
+  margin: 10px 0 0; padding: 0 0 0 10px; border-radius: 0; background: none;
+  border-left: 3px solid var(--brand, #3B3FB6); color: inherit; font-size: inherit; line-height: inherit;
+}
+/* The five stages written out in full sit behind a closed toggle (added by heart-back.js). */
+html.heart-framed .heart-all-stages { margin-top: 16px; }
+html.heart-framed .heart-all-stages > summary {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; cursor: pointer;
+  border: 1px solid var(--line, #E3E4EA); border-radius: 10px; background: #fff; color: var(--brand, #3B3FB6); font-weight: 700;
+}
+html.heart-framed .heart-all-stages > summary:focus-visible { outline: 3px solid var(--brand, #3B3FB6); outline-offset: 2px; }
+html.heart-framed .heart-all-stages[open] > summary { margin-bottom: 12px; }
 /* Set by the lesson page once it has sized the frame to fit: no scrollbar inside the frame. */
 html.heart-fit, html.heart-fit body { overflow: hidden; }
