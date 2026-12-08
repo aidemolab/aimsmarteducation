@@ -1,0 +1,197 @@
+/* Heart page (lab/heart/): Guided practice and Exam practice. Loaded after site.css, site-nav.css and heart.css. */
+
+.gp-box { max-width: 960px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); padding: 18px 20px 16px; }
+.gp-lede { max-width: 960px; }
+
+[data-guided] [hidden], [data-exam] [hidden] { display: none !important; }
+
+/* Question navigation (numbered steps) */
+.gp-nav { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-nav-btn {
+  min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; border: 2px solid var(--line); background: #fff;
+  color: var(--ink); font: 700 0.95rem var(--font-heading); cursor: pointer;
+}
+.gp-nav-btn:hover { border-color: var(--brand); }
+.gp-nav-btn[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.gp-nav-btn.is-done { border-color: var(--biology); }
+.gp-nav-btn.is-done::after { content: " ✓"; color: var(--biology); }
+.gp-nav-btn[aria-current="step"].is-done::after { color: #fff; }
+
+/* Buttons */
+.gp-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius-control);
+  border: 2px solid var(--brand); background: var(--brand); color: #fff; font: 700 0.98rem var(--font-heading); cursor: pointer; text-decoration: none;
+}
+.gp-btn:hover { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; }
+.gp-btn-ghost { background: #fff; color: var(--brand); }
+.gp-btn-ghost:hover { background: var(--brand-soft); color: var(--brand-strong); }
+.gp-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #fff; color: var(--ink-muted); border-color: var(--line); }
+
+/* A question card */
+.gp-q h3, .ex-q h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.gp-q h3:focus, .ex-q h3:focus, .gp-summary:focus { outline: none; }
+.gp-q h3:focus-visible, .ex-q h3:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.gp-qnum { color: var(--brand); margin-right: 4px; }
+.gp-qnum::after { content: " ·"; color: var(--ink-muted); }
+.gp-tag { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: var(--radius-badge); background: var(--accent-soft); color: #5c4512; font-size: 0.88rem; font-weight: 600; }
+.gp-prompt { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+.gp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.gp-hint { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+.gp-feedback:empty { display: none; }
+.gp-feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); }
+.gp-feedback p { margin: 0 0 4px; }
+.gp-feedback p:last-child { margin-bottom: 0; }
+.gp-feedback-lead { font-weight: 700; }
+.gp-feedback.is-ok { border-color: var(--biology); background: #ecf6f0; }
+.gp-feedback.is-ok .gp-feedback-lead::before { content: "✓ "; color: var(--biology); }
+.gp-feedback.is-no { border-color: #b3261e; background: #fbeeed; }
+.gp-feedback.is-no .gp-feedback-lead::before { content: "✗ "; color: #b3261e; }
+.gp-feedback.is-info { border-color: var(--brand); background: var(--brand-soft); }
+.gp-why { margin-top: 10px; }
+.gp-why summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+.gp-why ul { margin: 8px 0 0; padding-left: 20px; }
+.gp-why li { margin-bottom: 6px; }
+
+/* Options (multiple choice) */
+.gp-options { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gp-option { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 2px solid var(--line); border-radius: var(--radius-control); background: #fff; }
+.gp-option:hover { border-color: #b9bbe8; }
+.gp-option input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--brand); }
+.gp-option label { flex: 1; cursor: pointer; }
+.gp-option label::before { content: ""; position: absolute; inset: 0; }
+.gp-option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.gp-option:has(input:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
+.gp-option.is-right { border-color: var(--biology); background: #ecf6f0; }
+.gp-option.is-right label::after { content: "  ✓ correct answer"; color: var(--biology); font-weight: 700; }
+.gp-option.is-wrong { border-color: #b3261e; background: #fbeeed; }
+
+/* Matching */
+.gp-match { display: grid; gap: 8px; }
+.gp-match-row { display: grid; grid-template-columns: minmax(150px, 0.8fr) 1.4fr; gap: 10px; align-items: center; padding: 8px 10px; border: 2px solid var(--line); border-radius: var(--radius-control); }
+.gp-match-row label { font-weight: 700; }
+.gp-match-row select, .ex-self select {
+  min-height: 44px; width: 100%; padding: 6px 10px; border: 2px solid #8c8fa3; border-radius: 8px; background: #fff; color: var(--ink); font: inherit;
+}
+.gp-match-row.is-right { border-color: var(--biology); background: #ecf6f0; }
+.gp-match-row.is-wrong { border-color: #b3261e; background: #fbeeed; }
+
+/* Ordering */
+.gp-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.gp-order-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 2px solid var(--line); border-radius: var(--radius-control); background: #fff; }
+.gp-order-pos { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font: 700 0.9rem var(--font-heading); flex: none; }
+.gp-order-text { flex: 1; font-weight: 600; }
+.gp-order-moves { display: flex; gap: 6px; }
+.gp-order-start { font-size: 0.85rem; color: var(--ink-muted); padding-right: 6px; }
+.gp-move { width: 44px; height: 44px; border-radius: 8px; border: 2px solid var(--brand); background: #fff; color: var(--brand); font: 700 1.1rem var(--font-heading); cursor: pointer; }
+.gp-move:hover { background: var(--brand-soft); }
+.gp-move:disabled { border-color: var(--line); color: #b6b8c4; cursor: not-allowed; background: #fff; }
+.gp-order-item.is-fixed { background: var(--paper); }
+.gp-order-item.is-right { border-color: var(--biology); background: #ecf6f0; }
+.gp-order-item.is-wrong { border-color: #b3261e; background: #fbeeed; }
+
+/* Label the diagram */
+.gp-label { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.gp-diagram { margin: 0; }
+.gp-diagram-svg { display: block; width: 100%; height: auto; background: #fbf8f6; border: 1px solid var(--line); border-radius: 12px; }
+.d-muscle { fill: #b9525d; stroke: #7e2c35; stroke-width: 3; }
+.d-cavity { fill: #f6dcdc; stroke: #7e2c35; stroke-width: 2; }
+.d-vessel { fill: #d9c3c6; stroke: #6d4b51; stroke-width: 3; }
+.d-vessel-line { fill: none; stroke: #6d4b51; stroke-width: 36; stroke-linecap: butt; }
+.d-vessel-core { fill: none; stroke: #d9c3c6; stroke-width: 30; stroke-linecap: butt; }
+.d-valve { stroke: #3a2328; stroke-width: 4; stroke-linecap: round; }
+.d-marker circle { fill: #fff; stroke: var(--brand); stroke-width: 3; }
+.d-marker text { fill: var(--brand); font: 800 17px var(--font-heading); }
+.d-marker.is-filled circle { fill: var(--brand); }
+.d-marker.is-filled text { fill: #fff; }
+.d-note { fill: #4a4e63; font: 600 15px var(--font-body); }
+.gp-label-side { display: grid; gap: 12px; }
+.gp-bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; padding: 8px; border: 2px dashed #b9bbe8; border-radius: var(--radius-control); background: var(--brand-soft); }
+.gp-chip {
+  min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--brand); background: #fff; color: var(--brand-strong);
+  font: 700 0.95rem var(--font-heading); cursor: grab; touch-action: none; user-select: none;
+}
+.gp-chip.is-selected { background: var(--brand); color: #fff; }
+.gp-chip.is-dragging { opacity: 0.4; }
+.gp-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -60%); box-shadow: var(--shadow-feature); background: #fff; }
+.gp-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.gp-slots li { display: flex; align-items: center; gap: 8px; }
+.gp-slot-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; font: 800 0.95rem var(--font-heading); flex: none; }
+.gp-slot {
+  flex: 1; min-height: 44px; padding: 6px 12px; text-align: left; border-radius: var(--radius-control); border: 2px solid #8c8fa3; background: #fff;
+  color: var(--ink); font: 700 0.98rem var(--font-heading); cursor: pointer;
+}
+.gp-slot.is-empty { border-style: dashed; color: var(--ink-muted); font-weight: 600; }
+.gp-slot.is-target { border-color: var(--brand); }
+.gp-slot.is-over { background: var(--brand-soft); border-color: var(--brand); border-style: solid; }
+.gp-slot.is-right { border-color: var(--biology); background: #ecf6f0; }
+.gp-slot.is-wrong { border-color: #b3261e; background: #fbeeed; }
+.gp-slot:disabled { cursor: default; }
+.gp-label-status { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+/* Number answer */
+.gp-number-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gp-number-row label { font-weight: 700; }
+.gp-number { width: 9em; min-height: 44px; padding: 6px 10px; border: 2px solid #8c8fa3; border-radius: 8px; font: 700 1.05rem var(--font-body); }
+.gp-unit { color: var(--ink-muted); }
+
+/* Pager and summary */
+.gp-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.gp-pager .gp-btn { white-space: nowrap; flex: none; }
+.gp-counter { flex: 1 1 0; min-width: 0; margin: 0; color: var(--ink-muted); font-weight: 600; text-align: center; }
+.gp-summary h3 { margin-top: 0; }
+.gp-sum-score { font-weight: 700; font-size: 1.05rem; }
+.gp-sum-list { padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.gp-sum-list li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 10px; border-radius: 8px; background: var(--paper); }
+.gp-sum-q { font-weight: 600; flex: 1 1 220px; }
+.gp-sum-list li.is-done .gp-sum-r { color: var(--biology); font-weight: 700; }
+.gp-sum-h { color: #5c4512; font-size: 0.9rem; }
+.gp-sum-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Exam practice */
+.ex-intro { margin-top: 0; color: var(--ink-muted); }
+.ex-tally { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-strong); font-weight: 700; }
+.ex-qmarks { color: var(--ink-muted); font-weight: 600; font-size: 0.95rem; }
+.ex-stem { margin: 0 0 10px; }
+.ex-table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.ex-table, .ex-levels { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.4; }
+.ex-table caption { text-align: left; font-weight: 700; padding-bottom: 6px; color: var(--ink-muted); }
+.ex-table th, .ex-table td, .ex-levels th, .ex-levels td { border: 1px solid #c9cbd6; padding: 6px 10px; text-align: left; vertical-align: top; }
+.ex-table thead th, .ex-levels thead th { background: var(--brand-soft); }
+.ex-part { padding: 12px 0 4px; border-top: 1px dashed var(--line); }
+.ex-part:first-of-type { border-top: 0; }
+.ex-prompt { margin: 0 0 10px; font-weight: 600; }
+.ex-letter { font-weight: 800; }
+.ex-cmd { display: inline-block; padding: 0 8px; border-radius: var(--radius-badge); background: var(--brand); color: #fff; font: 800 0.85rem/1.6 var(--font-heading); }
+.ex-marks { white-space: nowrap; color: var(--ink-muted); font-weight: 700; }
+.ex-answer label, .ex-number label, .ex-self label { display: block; font-weight: 700; margin-bottom: 4px; }
+.ex-number .gp-number-row label { display: inline; margin: 0; }
+.ex-text { display: block; width: 100%; padding: 8px 10px; border: 2px solid #8c8fa3; border-radius: 8px; font: 1rem/1.5 var(--font-body); resize: vertical; margin-bottom: 8px; }
+.ex-text:focus-visible, .gp-number:focus-visible, .gp-match-row select:focus-visible, .ex-self select:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+.ex-text[readonly], .gp-number[readonly] { background: var(--paper); }
+.ex-scheme { margin-top: 12px; padding: 12px 14px; border: 2px solid var(--biology); border-radius: 12px; background: #f4faf6; }
+.ex-scheme h4 { margin: 0 0 6px; font-size: 1rem; color: var(--biology); }
+.ex-scheme h5 { margin: 12px 0 4px; font-size: 0.95rem; }
+.ex-scheme-lead { margin: 0 0 4px; font-weight: 600; }
+.ex-points { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.ex-point { display: flex; align-items: flex-start; gap: 8px; }
+.ex-point input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--biology); }
+.ex-accept, .ex-reject, .ex-note { margin: 4px 0; font-size: 0.95rem; }
+.ex-result { margin: 8px 0 0; font-weight: 800; }
+.ex-result:empty { display: none; }
+.ex-self { max-width: 260px; margin-top: 10px; }
+.ex-model { margin-top: 8px; }
+.ex-model summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+.ex-model p { margin: 8px 0 0; line-height: 1.55; }
+
+@media (max-width: 760px) {
+  .gp-label { grid-template-columns: 1fr; }
+  .gp-diagram { max-width: 460px; }
+}
+@media (max-width: 600px) {
+  .gp-box { padding: 14px 12px; }
+  .gp-match-row { grid-template-columns: 1fr; gap: 6px; }
+  .gp-nav-btn { padding: 0 8px; font-size: 0.9rem; }
+  .gp-pager .gp-btn { padding: 8px 10px; font-size: 0.92rem; }
+  .gp-counter { font-size: 0.88rem; }
+  .ex-table { font-size: 0.88rem; }
+}
