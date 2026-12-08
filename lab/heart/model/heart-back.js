@@ -1,12 +1,29 @@
 // "Back to the heart page" bar for the 3D model, shown only when it was opened from the
-// heart page's "Open full screen" link (?from=heart) and is not inside a frame.
+// heart page's "Open full screen" link (?from=heart) and is not inside a frame. Inside the frame, it marks
+// the page heart-framed and passes mouse-wheel scrolling outside the 3D view to the lesson page.
 (function () {
   let framed = true;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
   // Inside the heart page's frame, the page's own back link is not needed.
   const markFramed = () => { if (framed) document.documentElement.classList.add('heart-framed'); };
+  // Inside the frame (sized to fit this page, so it never scrolls), a mouse-wheel turn outside the 3D view
+  // scrolls the lesson page. Chrome can otherwise tie the first turn after zooming the heart to the frame,
+  // which cannot scroll, and the page does not move. Over the 3D view the wheel still zooms the heart.
+  const forwardWheel = () => {
+    if (!framed) return;
+    let parentWin = null;
+    try { parentWin = window.parent; void parentWin.document; } catch (e) { return; } // other site: leave it
+    document.addEventListener('wheel', (e) => {
+      if (e.defaultPrevented || e.ctrlKey || !e.deltaY) return;
+      if (e.target instanceof Element && e.target.closest('.aim-viewport')) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? parentWin.innerHeight : 1;
+      parentWin.scrollBy(0, e.deltaY * unit);
+      e.preventDefault();
+    }, { passive: false });
+  };
   if (framed || new URLSearchParams(location.search).get('from') !== 'heart') {
     if (document.body) markFramed(); else document.addEventListener('DOMContentLoaded', markFramed);
+    forwardWheel();
     return;
   }
   const add = () => {

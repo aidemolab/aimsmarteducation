@@ -26,6 +26,15 @@ html.a11y-contrast .heart-leaders line { stroke: #fff; stroke-width: 2; }
 .heart-readout-right dd::before { background: #5b95ff; }
 .heart-readout-left dd::before { background: #ff5a5f; }
 .heart-readout-row.is-pumping dd { font-weight: 700; }
+.heart-readout-stack { display: inline-grid; vertical-align: top; }
+/* Right and left rows: the coloured dot stays beside the text */
+.heart-readout-right dd, .heart-readout-left dd { display: flex; align-items: flex-start; }
+.heart-readout-right dd::before, .heart-readout-left dd::before { flex: none; margin-top: 0.45em; }
+.heart-readout-right .heart-readout-stack, .heart-readout-left .heart-readout-stack { flex: 1 1 auto; min-width: 0; }
+.heart-readout-stack > span { grid-area: 1 / 1; }
+.heart-readout-stack > span[aria-hidden="true"] { visibility: hidden; }
+.heart-readout-stack > .is-pump { font-weight: 700; }
+.heart-readout-stack > .is-wait { font-weight: 400; }
 .heart-readout-whatif {
   margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #13223f; border-left: 3px solid #ffd166;
   font-size: 0.9rem; line-height: 1.45;
@@ -86,3 +95,16 @@ html.a11y-contrast .heart-leaders line { stroke: #fff; stroke-width: 2; }
 
 /* Embedded in the heart lesson page: that page has its own footer, so the model's footer is hidden. */
 .heart-framed .site-footer { display: none; }
+
+/* Embedded in the heart lesson page, the frame is sized to fit this whole page, so nothing scrolls inside it:
+   the lesson page already shows the site name, title and back link; the side panel does not scroll on its own;
+   and the 3D view has a fixed height (a height in vh would grow with the frame without end). */
+html.heart-framed .skip-link, html.heart-framed .site-header, html.heart-framed .aim-header { display: none; }
+html.heart-framed .aim-panel { position: static; max-height: none; overflow: visible; overscroll-behavior: auto; }
+/* 3D view on top, then the controls, readout and stage text below it (no empty column beside a long panel). */
+html.heart-framed .aim-main { grid-template-columns: minmax(0, 1fr); }
+html.heart-framed .aim-viewport { height: 600px; }
+@media (max-width: 900px) { html.heart-framed .aim-viewport { height: 500px; } }
+@media (max-width: 600px) { html.heart-framed .aim-viewport { height: 460px; } }
+/* Set by the lesson page once it has sized the frame to fit: no scrollbar inside the frame. */
+html.heart-fit, html.heart-fit body { overflow: hidden; }
