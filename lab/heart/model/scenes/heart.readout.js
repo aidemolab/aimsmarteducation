@@ -32,6 +32,24 @@ export function createReadout(host) {
   let last = '';
   let lastWhatIf = '';
 
+  // Rows whose text changes with every beat hold all their texts in the same grid cell, with only the
+  // current one visible. The row is then always as tall as its longest text, so the panel (and the lesson
+  // page around the embedded model) does not jump up and down with each beat. Hidden texts are skipped by
+  // screen readers.
+  const stacks = {};
+  const setVariants = (key, dd, variants) => {
+    const stack = el('span', 'heart-readout-stack');
+    stacks[key] = Object.fromEntries(variants.map(([id, text, cls]) => {
+      const span = el('span', cls || '', stack, text);
+      span.setAttribute('aria-hidden', 'true');
+      return [id, span];
+    }));
+    dd.replaceChildren(stack);
+  };
+  const show = (key, id) => {
+    for (const [k, span] of Object.entries(stacks[key] || {})) span.setAttribute('aria-hidden', String(k !== id));
+  };
+
   const fmt = (v, dp) => v.toFixed(dp);
 
   return {
@@ -43,6 +61,9 @@ export function createReadout(host) {
       rows.right.dt.textContent = ui.rightLabel || '';
       rows.left.dt.textContent = ui.leftLabel || '';
       sides.textContent = ui.sidesNote || '';
+      setVariants('step', rows.step.dd, Object.entries(ui.steps || {}).map(([k, t]) => [k, t]));
+      setVariants('right', rows.right.dd, [['wait', ui.rightWaiting || '', 'is-wait'], ['pump', ui.rightPumping || '', 'is-pump']]);
+      setVariants('left', rows.left.dd, [['wait', ui.leftWaiting || '', 'is-wait'], ['pump', ui.leftPumping || '', 'is-pump']]);
       last = '';
       lastWhatIf = '';
     },
@@ -52,7 +73,7 @@ export function createReadout(host) {
       const key = `${s.bpm}|${s.step}|${s.irregular}`;
       if (key !== last) {
         last = key;
-        rows.step.dd.textContent = ui.steps?.[s.step] || '';
+        show('step', s.step);
         if (s.irregular) {
           rows.rate.dd.textContent = ui.irregular || '';
         } else {
@@ -62,8 +83,8 @@ export function createReadout(host) {
             .replace('{bpm}', String(Math.round(s.bpm)))
             .replace('{t}', fmt(beatTime, 2));
         }
-        rows.right.dd.textContent = pumping ? ui.rightPumping || '' : ui.rightWaiting || '';
-        rows.left.dd.textContent = pumping ? ui.leftPumping || '' : ui.leftWaiting || '';
+        show('right', pumping ? 'pump' : 'wait');
+        show('left', pumping ? 'pump' : 'wait');
         rows.right.wrap.classList.toggle('is-pumping', pumping);
         rows.left.wrap.classList.toggle('is-pumping', pumping);
         host.dataset.step = s.step;

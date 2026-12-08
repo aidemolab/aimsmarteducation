@@ -1,5 +1,5 @@
 // Heart page (lab/heart/): captions follow the Accessibility panel, and the 3D frame
-// opens scrolled to the model so the 3D view shows first (as on the comparison page).
+// is sized to fit the model page, so the 3D section has no scrollbars of its own.
 
 // Captions on or off with the site setting (class a11y-captions-off on <html>).
 function syncCaptions() {
@@ -12,17 +12,38 @@ document.addEventListener('aim-a11y-change', syncCaptions);
 document.querySelectorAll('video').forEach((v) => v.addEventListener('loadedmetadata', syncCaptions));
 syncCaptions();
 
-// A frame marked data-scroll-to opens scrolled to that part of its own page.
-document.querySelectorAll('iframe[data-scroll-to]').forEach((frame) => {
-  const scroll = () => {
+// A frame marked data-fit-content is sized to the full height of the page inside it (same site), so the
+// only scrollbar is the lesson page's own. It is measured again whenever the page inside changes size
+// (a new stage, the trace panel, the window width). If the frame cannot be read, it keeps its CSS height.
+document.querySelectorAll('iframe[data-fit-content]').forEach((frame) => {
+  let observer = null;
+  const fit = () => {
     try {
       const doc = frame.contentDocument;
-      const target = doc && doc.querySelector(frame.dataset.scrollTo);
-      if (!target) return;
-      const win = frame.contentWindow;
-      win.scrollTo(0, target.getBoundingClientRect().top + win.scrollY);
-    } catch (e) { /* frame not readable: leave it at the top */ }
+      if (!doc || !doc.body) return;
+      const body = doc.body;
+      const height = Math.ceil(Math.max(
+        doc.documentElement.getBoundingClientRect().height,
+        body.getBoundingClientRect().bottom + parseFloat(frame.contentWindow.getComputedStyle(body).marginBottom || 0)
+      ));
+      const border = frame.offsetHeight - frame.clientHeight; // the frame's own top and bottom border
+      const target = height + border;
+      if (height > 0 && Math.abs(frame.getBoundingClientRect().height - target) > 0.5) frame.style.height = `${target}px`;
+      doc.documentElement.classList.add('heart-fit');
+    } catch (e) { /* frame not readable: leave its CSS height */ }
   };
-  frame.addEventListener('load', scroll);
-  if (frame.contentDocument && frame.contentDocument.readyState === 'complete') scroll();
+  const watch = () => {
+    try {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      if (observer) observer.disconnect();
+      observer = new win.ResizeObserver(fit);
+      observer.observe(doc.documentElement);
+      observer.observe(doc.body);
+      fit();
+    } catch (e) { /* frame not readable */ }
+  };
+  frame.addEventListener('load', watch);
+  if (frame.contentDocument && frame.contentDocument.readyState === 'complete') watch();
+  window.addEventListener('resize', fit);
 });
