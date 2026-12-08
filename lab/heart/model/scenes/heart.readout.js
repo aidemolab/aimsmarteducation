@@ -66,6 +66,9 @@ export function createReadout(host) {
       setVariants('left', rows.left.dd, [['wait', ui.leftWaiting || '', 'is-wait'], ['pump', ui.leftPumping || '', 'is-pump']]);
       last = '';
       lastWhatIf = '';
+      // A new stage starts with no "What if?" explanation (before, the last one could stay on screen).
+      whatIf.textContent = '';
+      whatIf.hidden = true;
     },
     // bpm, step ('atria' | 'ventricles' | 'relax'), irregular, and the What if? states.
     update(s) {
@@ -107,6 +110,13 @@ export function createReadout(host) {
         lastWhatIf = text;
         whatIf.textContent = text;
         whatIf.hidden = !text;
+      }
+      // Embedded in the lesson page there is no readout panel: the explanation sits at the end of the current
+      // stage's text (stage 4), styled like the stage notes. It goes back to the panel when it has no text.
+      if (document.documentElement.classList.contains('heart-framed')) {
+        const stageText = document.querySelector('.aim-stage');
+        if (text && stageText && whatIf.parentElement !== stageText) stageText.append(whatIf);
+        else if (!text && whatIf.parentElement !== host) host.insertBefore(whatIf, sides);
       }
     },
   };
