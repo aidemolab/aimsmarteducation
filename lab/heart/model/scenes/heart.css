@@ -128,6 +128,22 @@ html.heart-framed .aim-stage .heart-readout-whatif {
   margin: 10px 0 0; padding: 0 0 0 10px; border-radius: 0; background: none;
   border-left: 3px solid var(--brand, #3B3FB6); color: inherit; font-size: inherit; line-height: inherit;
 }
+/* "Trace the journey" (stage 5), embedded: the same light card as the stage text above it, with dark,
+   readable text (all text at least WCAG AA on white or on the hint's pale amber). Full screen keeps its dark panel. */
+html.heart-framed .heart-trace {
+  background: var(--surface, #FFFFFF); border: 1px solid var(--line, #E3E4EA); border-radius: var(--radius-card, 16px);
+  padding: 16px; color: var(--ink, #14161F);
+}
+html.heart-framed .heart-trace-title { margin: 0 0 8px; font-size: 1.1rem; color: var(--ink, #14161F); }
+html.heart-framed .heart-trace p, html.heart-framed .heart-trace li { color: var(--ink, #14161F); }
+html.heart-framed .heart-trace-intro { color: var(--ink-muted, #545866); }
+html.heart-framed .heart-trace-choice-label, html.heart-framed .heart-trace-progress-title { color: var(--ink, #14161F); font-weight: 700; font-size: 0.9rem; }
+html.heart-framed .heart-trace-feedback { background: var(--accent-soft, #FDF5DD); border-left: 3px solid var(--accent, #E9B949); color: var(--ink, #14161F); }
+html.heart-framed .heart-trace-choice.is-wrong { border-color: #9a6400; box-shadow: inset 0 0 0 1px #9a6400; }
+html.heart-framed .heart-trace-progress li { color: var(--ink-muted, #545866); }
+html.heart-framed .heart-trace-progress li + li::before { color: var(--ink-muted, #545866); }
+html.heart-framed .heart-trace-progress li.is-here { color: var(--ink, #14161F); }
+html.heart-framed .heart-trace-summary h3 { color: #1d6b3e; }
 /* The five stages written out in full sit behind a closed toggle (added by heart-back.js). */
 html.heart-framed .heart-all-stages { margin-top: 16px; }
 html.heart-framed .heart-all-stages > summary {
