@@ -101,19 +101,30 @@ html.a11y-contrast .heart-leaders line { stroke: #fff; stroke-width: 2; }
    and the 3D view has a fixed height (a height in vh would grow with the frame without end). */
 html.heart-framed .skip-link, html.heart-framed .site-header, html.heart-framed .aim-header { display: none; }
 html.heart-framed .aim-panel { position: static; max-height: none; overflow: visible; overscroll-behavior: auto; }
-/* 3D view on top, then the controls, readout and stage text below it (no empty column beside a long panel). */
+/* Layout, embedded. heart-back.js wraps the 3D view and the controls in .heart-stage-col.
+   Stacked (narrow frames): 3D view, then the side panel (stage buttons, stage text, activity), then the controls.
+   Side by side (frame at least 1214 px, set by the lesson page on wide screens): the 3D view and controls stay
+   at their 960 px size in the left column, under the video; the light side panel fills the space to the right. */
+html.heart-framed .aim-app { max-width: none; }
 html.heart-framed .aim-main { grid-template-columns: minmax(0, 1fr); }
+html.heart-framed .heart-stage-col { display: contents; }
+html.heart-framed .aim-main > .aim-viewport, html.heart-framed .heart-stage-col > .aim-viewport { order: 1; }
+html.heart-framed .aim-main > .aim-panel { order: 2; }
+html.heart-framed .heart-stage-col > .aim-controls { order: 3; }
+@media (min-width: 1214px) {
+  html.heart-framed .aim-main { grid-template-columns: 926px minmax(240px, 1fr); align-items: start; gap: 16px; }
+  html.heart-framed .heart-stage-col { display: flex; flex-direction: column; gap: 16px; order: 1; will-change: transform; }
+  html.heart-framed .aim-main > .aim-panel { order: 2; }
+}
 html.heart-framed .aim-viewport { height: 600px; }
 @media (max-width: 900px) { html.heart-framed .aim-viewport { height: 500px; } }
 @media (max-width: 600px) { html.heart-framed .aim-viewport { height: 460px; } }
-/* Embedded in the lesson page, a learner sees the heart while stepping through the stages:
-   stage buttons and Previous / Next right under the 3D view, then the current stage's text, then the
-   "Trace the journey" panel (stage 5), then the controls. "About this model" is hidden from view; only its text
-   description stays, for screen readers. */
+/* Side panel, embedded: the stage buttons at the top, the current stage's text under them, then the
+   "Trace the journey" activity (stage 5). "About this model" is hidden from view; only its text description
+   stays, for screen readers. */
 html.heart-framed .aim-panel > .aim-stage-nav { order: 1; }
 html.heart-framed .aim-panel > .aim-stage { order: 2; }
 html.heart-framed .aim-panel > .heart-scene-panel { order: 3; margin-top: 0; }
-html.heart-framed .aim-panel > .aim-controls { order: 4; }
 html.heart-framed .aim-panel > .aim-intro { order: 5; }
 html.heart-framed .aim-intro {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: 0; border: 0;
