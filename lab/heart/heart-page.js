@@ -17,6 +17,19 @@ syncCaptions();
 // (a new stage, the trace panel, the window width). If the frame cannot be read, it keeps its CSS height.
 document.querySelectorAll('iframe[data-fit-content]').forEach((frame) => {
   let observer = null;
+  // On wide screens the section reaches past the video to the right edge of the window (16 px margin), so the
+  // 3D page can put its side panel beside the 960 px 3D view. Below that it stays the video's width.
+  const sim = frame.closest('.heart-sim');
+  const SIDE_BY_SIDE = 1216; // frame width (border included) at which the 3D page goes side by side
+  const widen = () => {
+    if (!sim) return;
+    sim.style.width = '';
+    sim.style.maxWidth = '';
+    const room = Math.floor(document.documentElement.clientWidth - sim.getBoundingClientRect().left - 16);
+    if (room >= SIDE_BY_SIDE) { sim.style.maxWidth = 'none'; sim.style.width = `${room}px`; }
+  };
+  widen();
+  window.addEventListener('resize', widen);
   const fit = () => {
     try {
       const doc = frame.contentDocument;
