@@ -171,6 +171,8 @@
 .subject-dot { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 3px; vertical-align: 0; }
 .dot-physics { background: var(--physics, #2F5DA8); }
 .dot-maths { background: var(--maths, #B5462E); }
+.dot-chemistry { background: var(--chemistry, #7A3E9D); }
+.dot-biology { background: var(--biology, #2E7D4F); }
 .dot-soon { background: var(--line); }
 
 .header-cta {
