@@ -4,6 +4,7 @@
 //   anywhere else, the Close button or Escape closes it.
 // - See it / Practise it / Ace it buttons show one stage diagram at a time. Without
 //   this script all three diagrams simply show one after another.
+// - On a phone, tapping a menu link to a part of this page closes the menu.
 // Stores nothing. No network requests.
 
 (function () {
@@ -63,6 +64,14 @@
       });
     }
 
+    // Phone menu: close it when a link to a part of this page is tapped, so the page is in view.
+    var menuButton = document.querySelector('.menu-toggle');
+    document.querySelectorAll('.site-menu a[href*="#"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (menuButton && menuButton.getAttribute('aria-expanded') === 'true') menuButton.click();
+      });
+    });
+
     // On a phone the Core diagram is wider than the screen: start with the Core in view.
     document.querySelectorAll('.ce-pan-centre').forEach(function (p) {
       p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2;
@@ -119,6 +128,11 @@
     var first = indexOfStage(location.hash.slice(1));
     select(first === -1 ? 0 : first, false);
     if (first !== -1) tablist.scrollIntoView({ block: 'start' });
+    else if (location.hash.length > 1) {
+      // Hiding two stage diagrams moves everything below them: go to the linked part again.
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ block: 'start' });
+    }
 
     // The stage bar at the bottom of each diagram switches stage too.
     document.querySelectorAll('a.ce-jump').forEach(function (a) {
