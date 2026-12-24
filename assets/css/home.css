@@ -1,0 +1,384 @@
+/* AIM Smart Education — home page v3: the Core elements diagram and the three stages.
+   Loaded after site.css (tokens, base, buttons) and site-nav.css. Home page only.
+   The four diagrams are inline SVG, copied word for word from the owner's files; the
+   transparent buttons and links laid over them add hover, focus and touch without
+   changing the drawings. */
+
+.ce-top { padding: 24px 0 20px; }
+.ce-stages { padding: 0 0 32px; }
+
+.ce-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.ce-h1 {
+  max-width: 880px;
+  margin: 0;
+  font-size: clamp(1.8125rem, 3.4vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ce-sub { margin: 0; font-size: 1.1875rem; color: var(--ink-muted); }
+.ce-hint {
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: var(--radius-badge);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 22px;
+}
+.ce-hint-touch { display: none; }
+
+/* Research boxes left and right of the diagram; the Teacher-led box under it */
+.ce-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 264px) minmax(0, 1fr) minmax(0, 264px);
+  grid-template-areas: "l c r" "l t r" "l s r";
+  grid-template-rows: auto auto 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.ce-centre { grid-area: c; min-width: 0; }
+.ce-left { grid-area: l; }
+.ce-right { grid-area: r; }
+.ce-teacher { grid-area: t; }
+.ce-tabs { grid-area: s; align-self: end; }
+.ce-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.ce-left, .ce-teacher, .ce-tabs, .ce-board-sec, .ce-stages { scroll-margin-top: 12px; }
+
+.ce-research {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.ce-research p { margin: 0; }
+.ce-research-label { font-size: 0.9375rem; font-weight: 700; line-height: 20px; color: var(--brand-strong); }
+.ce-research-note {
+  padding: 6px 10px;
+  border: 2px dashed var(--ink-muted);
+  border-radius: var(--radius-control);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 21px;
+}
+.ce-research-title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.ce-quote {
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--brand-soft);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 22px;
+}
+.ce-cite { font-size: 0.875rem; line-height: 20px; color: var(--ink-muted); }
+.ce-cite a { overflow-wrap: anywhere; }
+
+.ce-teacher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.ce-teacher-text { flex: 1 1 300px; }
+.ce-teacher-title { margin: 0 0 2px; font-size: 1.3125rem; line-height: 28px; }
+.ce-teacher-text p { margin: 0; font-size: 1.0625rem; line-height: 25px; color: var(--ink-muted); }
+
+/* The diagrams */
+.ce-pan { overflow-x: auto; border-radius: var(--radius-card); }
+.ce-ring { position: relative; container-type: inline-size; }
+.ce-board { position: relative; }
+.ce-svg { display: block; width: 100%; height: auto; letter-spacing: 0; word-spacing: 0; }
+.ce-swipe {
+  display: none;
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+/* Transparent hover, focus and touch areas over the drawings */
+.ce-n, .ce-chip, .ce-jump {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.15s, background-color 0.15s;
+}
+.ce-n { width: 19.5%; height: 19.5%; border-radius: 50%; transform: translate(-50%, -50%); }
+.ce-chip, .ce-jump { border-radius: 999px; }
+.ce-n:hover, .ce-n:focus-visible {
+  outline: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 5px #FFFFFF;
+}
+.ce-chip:hover, .ce-chip:focus-visible, .ce-jump:hover, .ce-jump:focus-visible {
+  outline: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px #FFFFFF;
+}
+
+/* The box that opens from the Core when a circle is hovered or focused */
+.ce-d {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  width: 48.6%;
+  height: 48.6%;
+  padding: 0 4.4cqw;
+  border: 5px solid var(--brand);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #14161F;
+  text-align: center;
+  letter-spacing: 0;
+  word-spacing: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.18s, transform 0.18s, visibility 0s 0.3s;
+}
+.ce-ring:has(.ce-n1:is(:hover, :focus-visible)) .ce-d1,
+.ce-ring:has(.ce-n2:is(:hover, :focus-visible)) .ce-d2,
+.ce-ring:has(.ce-n3:is(:hover, :focus-visible)) .ce-d3,
+.ce-ring:has(.ce-n4:is(:hover, :focus-visible)) .ce-d4,
+.ce-ring:has(.ce-n5:is(:hover, :focus-visible)) .ce-d5,
+.ce-ring:has(.ce-n6:is(:hover, :focus-visible)) .ce-d6,
+.ce-ring:has(.ce-n7:is(:hover, :focus-visible)) .ce-d7,
+.ce-ring:has(.ce-n8:is(:hover, :focus-visible)) .ce-d8,
+.ce-ring:has(.ce-n9:is(:hover, :focus-visible)) .ce-d9,
+.ce-ring:has(.ce-n10:is(:hover, :focus-visible)) .ce-d10,
+.ce-d:hover {
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0s;
+}
+.ce-ai { border-color: #FF8A1F; }
+.ce-des { border-color: #3B3FB6; }
+.ce-proc { border-color: #E9B949; }
+
+.ce-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #545866;
+}
+.ce-aidot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FF8A1F;
+  color: #14161F;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ce-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #2C2F8F;
+}
+.ce-text { display: block; }
+
+.ce-d .ce-tag { gap: 1cqw; font-size: 2.2cqw; line-height: 1.2; }
+.ce-d .ce-aidot { width: 3.9cqw; height: 3.9cqw; font-size: 1.9cqw; }
+.ce-d .ce-name { font-size: 3.1cqw; line-height: 1.15; }
+.ce-d .ce-text { font-size: 2.42cqw; line-height: 1.34; text-wrap: pretty; }
+
+/* The small box under an element chip in the See it diagram */
+.ce-tip {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  width: 260px;
+  padding: 12px 14px 14px;
+  border-top: 5px solid var(--brand);
+  border-radius: var(--radius-card);
+  background: #FFFFFF;
+  color: #14161F;
+  text-align: center;
+  letter-spacing: 0;
+  word-spacing: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 12px 32px rgba(20, 22, 31, 0.45);
+}
+.ce-tip.ce-ai { border-top-color: #FF8A1F; }
+.ce-tip.ce-proc { border-top-color: #E9B949; }
+.ce-chip:hover + .ce-tip, .ce-chip:focus-visible + .ce-tip { display: block; }
+.ce-tip .ce-tag { font-size: 14px; line-height: 18px; }
+.ce-tip .ce-name { margin: 4px 0 2px; font-size: 18px; line-height: 24px; }
+.ce-tip .ce-text { font-size: 16px; line-height: 22px; }
+
+/* See it / Practise it / Ace it buttons: one stage on screen at a time */
+.ce-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+}
+.ce-tabs[hidden], .ce-board-sec[hidden], .ce-sheet[hidden] { display: none; }
+.ce-tab {
+  min-width: 150px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--brand);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.ce-tab:hover { border-color: var(--brand); color: var(--brand-strong); }
+.ce-tab[aria-selected="true"] { border-color: var(--brand); background: var(--brand); color: #FFFFFF; }
+.ce-board-sec + .ce-board-sec { margin-top: 28px; }
+.ce-has-tabs .ce-board-sec + .ce-board-sec { margin-top: 0; }
+
+/* Touch: the card that slides up from the bottom with the same words */
+.ce-sheet {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 14px 20px 24px;
+  border-top: 5px solid var(--brand);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: #FFFFFF;
+  color: #14161F;
+  box-shadow: 0 -8px 32px rgba(20, 22, 31, 0.28);
+  animation: ce-up 0.22s ease-out;
+}
+.ce-sheet.ce-ai { border-top-color: #FF8A1F; }
+.ce-sheet.ce-proc { border-top-color: #E9B949; }
+@keyframes ce-up { from { transform: translateY(100%); } }
+.ce-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ce-sheet .ce-tag { gap: 8px; font-size: 1rem; line-height: 22px; }
+.ce-sheet .ce-aidot { width: 28px; height: 28px; font-size: 13px; }
+.ce-sheet-close {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: #FFFFFF;
+  color: #14161F;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ce-sheet-name { margin: 4px 0 6px; font-size: 1.375rem; line-height: 28px; color: #2C2F8F; }
+.ce-sheet-text { margin: 0; font-size: 1.125rem; line-height: 27px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-n, .ce-d, .ce-chip, .ce-jump { transition: none; }
+  .ce-sheet { animation: none; }
+}
+
+@media (max-width: 1100px) {
+  .ce-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "c c" "l r" "t t" "s s";
+    grid-template-rows: none;
+  }
+  .ce-centre { width: 100%; max-width: 700px; justify-self: center; }
+}
+
+/* Touch screens and narrow windows: the bottom card replaces the hover boxes */
+@media (hover: none), (max-width: 820px) {
+  .ce-d, .ce-tip { display: none !important; }
+  .ce-sheet:not([hidden]) { display: block; }
+  .ce-hint-hover { display: none; }
+  .ce-hint-touch { display: inline; }
+}
+
+/* Phones: the diagrams keep their layout at a readable size and swipe sideways */
+@media (max-width: 820px) {
+  .ce-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "c" "l" "r" "t" "s"; }
+  .ce-centre { max-width: none; }
+  .ce-ring { width: 720px; }
+  .ce-board { width: 1100px; }
+  .ce-swipe { display: block; }
+  .ce-tab { min-width: 0; flex: 1 1 0; padding: 10px 8px; }
+}
+
+/* Positions of the transparent hover and touch areas, as percentages of each drawing.
+   Generated from the diagram files: the ten circles (Core), the eight element chips (See it)
+   and the three parts of the stage bar. */
+.ce-n1 { left: 50%; top: 14.833%; }
+.ce-n2 { left: 70.667%; top: 21.55%; }
+.ce-n3 { left: 83.442%; top: 39.133%; }
+.ce-n4 { left: 83.442%; top: 60.867%; }
+.ce-n5 { left: 70.667%; top: 78.45%; }
+.ce-n6 { left: 50%; top: 85.167%; }
+.ce-n7 { left: 29.333%; top: 78.45%; }
+.ce-n8 { left: 16.558%; top: 60.867%; }
+.ce-n9 { left: 16.558%; top: 39.133%; }
+.ce-n10 { left: 29.333%; top: 21.55%; }
+.ce-chip1 { left: 7.906%; top: 46.306%; width: 9.438%; height: 2.703%; }
+.ce-tip1 { left: max(134px, min(calc(100% - 134px), 12.625%)); top: 49.189%; }
+.ce-chip2 { left: 7.031%; top: 49.55%; width: 11.181%; height: 2.703%; }
+.ce-tip2 { left: max(134px, min(calc(100% - 134px), 12.622%)); top: 52.432%; }
+.ce-chip4 { left: 26.306%; top: 50.811%; width: 10.019%; height: 2.703%; }
+.ce-tip4 { left: max(134px, min(calc(100% - 134px), 31.316%)); top: 53.694%; }
+.ce-chip8 { left: 41.8%; top: 46.306%; width: 16.406%; height: 2.703%; }
+.ce-tip8 { left: max(134px, min(calc(100% - 134px), 50.003%)); top: 49.189%; }
+.ce-chip9 { left: 43.25%; top: 49.55%; width: 13.5%; height: 2.703%; }
+.ce-tip9 { left: max(134px, min(calc(100% - 134px), 50%)); top: 52.432%; }
+.ce-chip3 { left: 63.094%; top: 50.811%; width: 11.181%; height: 2.703%; }
+.ce-tip3 { left: max(134px, min(calc(100% - 134px), 68.684%)); top: 53.694%; }
+.ce-chip5 { left: 81.781%; top: 46.306%; width: 11.181%; height: 2.703%; }
+.ce-tip5 { left: max(134px, min(calc(100% - 134px), 87.372%)); top: 49.189%; }
+.ce-chip10 { left: 82.656%; top: 49.55%; width: 9.431%; height: 2.703%; }
+.ce-tip10 { left: max(134px, min(calc(100% - 134px), 87.372%)); top: 52.432%; }
+.ce-jump1 { left: 5.625%; top: 92.613%; width: 28.125%; height: 5.045%; }
+.ce-jump2 { left: 35.625%; top: 92.613%; width: 28.125%; height: 5.045%; }
+.ce-jump3 { left: 65.625%; top: 92.613%; width: 30%; height: 5.045%; }
