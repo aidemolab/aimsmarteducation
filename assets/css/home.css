@@ -1,18 +1,23 @@
 /* AIM Smart Education — home page v3: the Core elements diagram and the three stages.
    Loaded after site.css (tokens, base, buttons) and site-nav.css. Home page only.
+   Order down the page: headline and Core diagram, the three stages, the research strip,
+   the Teacher-led box.
    The four diagrams are inline SVG, copied word for word from the owner's files; the
    transparent buttons and links laid over them add hover, focus and touch without
    changing the drawings. */
 
-.ce-top { padding: 16px 0 16px; }
-.ce-stages { padding: 0 0 20px; }
+.ce-top { padding: 24px 0 28px; }
+.ce-stages { padding: 0 0 28px; }
+.ce-research-band { padding: 0 0 24px; }
+.ce-teacher-sec { padding: 0 0 28px; }
+.ce-stages, .ce-research-band, .ce-teacher, .ce-tabs, .ce-board-sec { scroll-margin-top: 12px; }
 
 .ce-head {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   text-align: center;
 }
 .ce-h1 {
@@ -35,28 +40,21 @@
 }
 .ce-hint-touch { display: none; }
 
-/* Research boxes left and right of the diagram; the Teacher-led box under it */
-.ce-grid {
+/* The Core elements diagram: on its own under the headline */
+.ce-centre { max-width: 640px; margin: 0 auto; }
+
+/* Research strip: four slim cards; the full citation opens on a click or tap */
+.ce-research-row {
   display: grid;
-  grid-template-columns: minmax(0, 264px) minmax(0, 1fr) minmax(0, 264px);
-  grid-template-areas: "l c r" "l t r" "l s r";
-  grid-template-rows: auto auto 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   align-items: start;
 }
-.ce-centre { grid-area: c; min-width: 0; }
-.ce-left { grid-area: l; }
-.ce-right { grid-area: r; }
-.ce-teacher { grid-area: t; }
-.ce-tabs { grid-area: s; align-self: end; }
-.ce-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.ce-left, .ce-teacher, .ce-tabs, .ce-board-sec, .ce-stages { scroll-margin-top: 12px; }
-
 .ce-research {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px 16px;
+  padding: 14px 16px 4px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -64,7 +62,7 @@
 .ce-research p { margin: 0; }
 .ce-research-label { font-size: 0.9375rem; font-weight: 700; line-height: 20px; color: var(--brand-strong); }
 .ce-research-note {
-  padding: 6px 10px;
+  padding: 4px 10px;
   border: 2px dashed var(--ink-muted);
   border-radius: var(--radius-control);
   font-size: 0.9375rem;
@@ -73,8 +71,8 @@
 }
 .ce-research-title {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 24px;
+  font-size: 1.0625rem;
+  line-height: 23px;
   letter-spacing: -0.015em;
   text-wrap: pretty;
 }
@@ -82,13 +80,35 @@
   padding: 8px 12px;
   border-radius: var(--radius-control);
   background: var(--brand-soft);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-style: italic;
-  line-height: 22px;
+  line-height: 21px;
 }
-.ce-cite { font-size: 0.875rem; line-height: 20px; color: var(--ink-muted); }
+.ce-source summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: var(--radius-badge);
+  color: var(--brand);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.ce-source summary::-webkit-details-marker { display: none; }
+.ce-source summary::after { content: "\25BE"; }
+.ce-source[open] summary::after { content: "\25B4"; }
+.ce-source summary:hover { color: var(--brand-strong); }
+.ce-cite { padding: 0 0 12px; font-size: 0.875rem; line-height: 20px; color: var(--ink-muted); }
 .ce-cite a { overflow-wrap: anywhere; }
-.ce-research-foot { margin: -6px 2px 0; font-size: 0.875rem; line-height: 19px; color: var(--ink-muted); }
+.ce-research-foot {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 21px;
+  color: var(--ink-muted);
+}
 
 .ce-teacher {
   display: flex;
@@ -96,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding: 20px 22px;
+  padding: 16px 22px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -107,8 +127,8 @@
 
 /* The diagrams */
 .ce-pan { overflow-x: auto; border-radius: var(--radius-card); }
-.ce-ring { position: relative; container-type: inline-size; }
-.ce-board { position: relative; }
+.ce-ring { position: relative; isolation: isolate; container-type: inline-size; }
+.ce-board { position: relative; isolation: isolate; }
 .ce-svg { display: block; width: 100%; height: auto; letter-spacing: 0; word-spacing: 0; }
 .ce-swipe {
   display: none;
@@ -260,7 +280,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin: 0;
+  margin: 0 0 16px;
 }
 .ce-tabs[hidden], .ce-board-sec[hidden], .ce-sheet[hidden] { display: none; }
 .ce-tab {
@@ -325,12 +345,10 @@
 }
 
 @media (max-width: 1100px) {
-  .ce-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "c c" "l r" "t t" "s s";
-    grid-template-rows: none;
-  }
-  .ce-centre { width: 100%; max-width: 700px; justify-self: center; }
+  .ce-research-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ce-research-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Touch screens and narrow windows: the bottom card replaces the hover boxes */
@@ -343,7 +361,6 @@
 
 /* Phones: the diagrams keep their layout at a readable size and swipe sideways */
 @media (max-width: 820px) {
-  .ce-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "c" "l" "r" "t" "s"; }
   .ce-centre { max-width: none; }
   .ce-ring { width: 720px; }
   .ce-board { width: 1100px; }
