@@ -4,15 +4,15 @@
    transparent buttons and links laid over them add hover, focus and touch without
    changing the drawings. */
 
-.ce-top { padding: 24px 0 20px; }
-.ce-stages { padding: 0 0 32px; }
+.ce-top { padding: 16px 0 16px; }
+.ce-stages { padding: 0 0 20px; }
 
 .ce-head {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   text-align: center;
 }
 .ce-h1 {
@@ -49,14 +49,14 @@
 .ce-right { grid-area: r; }
 .ce-teacher { grid-area: t; }
 .ce-tabs { grid-area: s; align-self: end; }
-.ce-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.ce-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .ce-left, .ce-teacher, .ce-tabs, .ce-board-sec, .ce-stages { scroll-margin-top: 12px; }
 
 .ce-research {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px;
+  padding: 14px 16px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -88,6 +88,7 @@
 }
 .ce-cite { font-size: 0.875rem; line-height: 20px; color: var(--ink-muted); }
 .ce-cite a { overflow-wrap: anywhere; }
+.ce-research-foot { margin: -6px 2px 0; font-size: 0.875rem; line-height: 19px; color: var(--ink-muted); }
 
 .ce-teacher {
   display: flex;
